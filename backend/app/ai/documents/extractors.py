@@ -1,0 +1,66 @@
+import os
+import uuid
+from pathlib import Path
+
+import fitz  # PyMuPDF
+from docx import Document as DocxDocument
+from openpyxl import load_workbook
+
+from app.core.config import settings
+
+
+ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".png", ".jpg", ".jpeg"}
+MAX_FILE_SIZE = settings.max_file_size_mb * 1024 * 1024
+
+
+def validate_file(filename: str, size: int) -> None:
+    ext = Path(filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise ValueError(f"Unsupported file type: {ext}")
+    if size > MAX_FILE_SIZE:
+        raise ValueError(f"File too large: {size} bytes (max {MAX_FILE_SIZE})")
+
+
+def extract_pdf(path: str) -> str:
+    doc = fitz.open(path)
+    parts = []
+    for page in doc:
+        parts.append(page.get_text())
+    doc.close()
+    return "\n".join(parts).strip()
+
+
+def extract_docx(path: str) -> str:
+    doc = DocxDocument(path)
+    return "\n".join(p.text for p in doc.paragraphs).strip()
+
+
+def extract_xlsx(path: str) -> str:
+    wb = load_workbook(path, data_only=True)
+    parts = []
+    for ws in wb.worksheets:
+        for row in ws.iter_rows(values_only=True):
+            cells = [str(c) for c in row if c is not None]
+            if cells:
+                parts.append(" | ".join(cells))
+    return "\n".join(parts).strip()
+
+
+def extract_text(path: str) -> str:
+    ext = Path(path).suffix.lower()
+    if ext == ".pdf":
+        return extract_pdf(path)
+    if ext == ".docx":
+        return extract_docx(path)
+    if ext == ".xlsx":
+        return extract_xlsx(path)
+    raise ValueError(f"No extractor for {ext}")
+
+
+def save_upload(content: bytes, filename: str) -> str:
+    upload_dir = Path(settings.upload_dir)
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    unique = f"{uuid.uuid4().hex}_{filename}"
+    path = upload_dir / unique
+    path.write_bytes(content)
+    return str(path)
