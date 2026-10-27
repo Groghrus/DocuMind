@@ -1,0 +1,34 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    app_env: str = "development"
+    app_name: str = "DocuMind"
+    log_level: str = "INFO"
+    secret_key: str = "change-me"
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 7
+
+    cors_origins: str = "http://localhost:3000"
+
+    database_url: str = "postgresql+asyncpg://documind:documind@localhost:5432/documind"
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_collection: str = "documind_chunks"
+
+    openai_api_key: str = ""
+    anthropic_api_key: str = ""
+    default_llm_provider: str = "openai"
+    default_llm_model: str = "gpt-4o-mini"
+    embedding_model: str = "text-embedding-3-small"
+
+    upload_dir: str = "./uploads"
+    max_file_size_mb: int = 20
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+settings = Settings()
