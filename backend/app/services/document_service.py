@@ -61,6 +61,9 @@ async def process_document(document_id: uuid.UUID) -> None:
 
             doc.status = DocumentStatus.ready
             await db.commit()
+
+            from app.services import n8n_service
+            await n8n_service.notify_document_ready(str(doc.id), doc.filename)
         except Exception as exc:  # noqa: BLE001
             doc.status = DocumentStatus.failed
             doc.error = str(exc)
