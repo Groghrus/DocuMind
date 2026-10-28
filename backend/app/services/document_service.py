@@ -47,6 +47,18 @@ async def process_document(document_id: uuid.UUID) -> None:
             await db.commit()
             text = await asyncio.to_thread(extract_text, doc.storage_path)
             doc.extracted_text = text
+
+            doc.status = DocumentStatus.classifying
+            await db.commit()
+            from app.services import llm_service
+            doc_type = await llm_service.classify_document(text)
+            doc.doc_type = doc_type
+
+            doc.status = DocumentStatus.extracting_fields
+            await db.commit()
+            fields = await llm_service.extract_fields(text)
+            doc.fields = fields.model_dump()
+
             doc.status = DocumentStatus.ready
             await db.commit()
         except Exception as exc:  # noqa: BLE001

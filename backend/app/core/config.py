@@ -1,4 +1,10 @@
+import os
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+_env_file = "../.env" if Path("../.env").exists() else ".env"
 
 
 class Settings(BaseSettings):
@@ -16,6 +22,7 @@ class Settings(BaseSettings):
     qdrant_collection: str = "documind_chunks"
 
     openai_api_key: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
     anthropic_api_key: str = ""
     default_llm_provider: str = "openai"
     default_llm_model: str = "gpt-4o-mini"
@@ -24,7 +31,7 @@ class Settings(BaseSettings):
     upload_dir: str = "./uploads"
     max_file_size_mb: int = 20
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=_env_file, extra="ignore")
 
     @property
     def cors_origins_list(self) -> list[str]:

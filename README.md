@@ -17,21 +17,65 @@ AI-ассистент с function calling, автоматизация проце
 - **Frontend:** Next.js 14 (App Router), TypeScript, Tailwind, shadcn/ui
 - **Инфра:** Docker Compose, Git, GitHub Actions (CI), Makefile
 
-## Быстрый старт
+## Быстрый старт (локально, без Docker)
 
+### В один клик (Windows)
+Двойной клик по `scripts/start.bat` в корне проекта — запустит бэкенд и фронтенд в отдельных окнах.  
+Остановить: `scripts/stop.bat` или закрыть окна.
+
+### Предварительно (один раз)
+
+```powershell
+# Бэкенд
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+# БД (PostgreSQL должен быть запущен)
+python ..\scripts\setup_db.py
+alembic upgrade head
+
+# Фронтенд
+cd ..\frontend
+npm install
+```
+
+### Запуск бэкенда
+```powershell
+cd backend
+.venv\Scripts\activate
+uvicorn app.main:app --reload --port 8000
+```
+API: http://localhost:8000/docs  
+Health: http://localhost:8000/api/health
+
+### Запуск фронтенда (порт 3002, т.к. 3000/3001 могут быть заняты)
+```powershell
+cd frontend
+$env:PORT=3002
+$env:NEXT_PUBLIC_API_URL="http://localhost:8000"
+npm run dev
+```
+Фронтенд: http://localhost:3002
+
+### Если нужно изменить порты
+В `.env`:
+```
+BACKEND_PORT=8000
+FRONTEND_PORT=3002
+```
+И запускать бэкенд с `--port 8000`, фронтенд с `$env:PORT=3002`.
+
+### Docker (альтернатива)
 ```bash
 cp .env.example .env
 # заполнить OPENAI_API_KEY и др.
-make up        # поднять все сервисы
+make up        # поднять все сервисы (требует make и Docker)
 make migrate   # применить миграции
-make seed      # загрузить тестовые документы
 ```
-
-Frontend: http://localhost:3000  
-Backend API: http://localhost:8000/docs  
-n8n: http://localhost:5678  
-Dify: http://localhost:3001  
-Qdrant: http://localhost:6333/dashboard
+Сервисы: frontend :3000, backend :8000, n8n :5678, qdrant :6333
+```
 
 ## Документация
 
