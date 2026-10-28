@@ -1,5 +1,6 @@
 import json
 import logging
+from typing import Any
 
 from openai import AsyncOpenAI
 
@@ -36,10 +37,17 @@ class LLMClient:
                         self.model, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens)
         return resp.choices[0].message.content or ""
 
-    async def chat_json(self, system: str, user: str) -> dict:
-        raw = await self.chat(system, user, json_mode=True)
-        try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            logger.warning("llm returned invalid json: %s", raw[:200])
-            return {}
+    async def chat_with_tools(self, messages: list[dict], tools: list[dict]) -> Any:
+        resp = await self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            tools=tools,
+            tool_choice="auto",
+            temperature=0.2,
+            max_tokens=256,
+        )
+        usage = getattr(resp, "usage", None)
+        if usage:
+            logger.info("llm_usage model=%s prompt_tokens=%s completion_tokens=%s total=%s",
+                        self.model, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens)
+        return resp

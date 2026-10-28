@@ -52,15 +52,15 @@
 
 ---
 
-## Спринт 4 — AI-ассистент с function calling ⏳
+## Спринт 4 — AI-ассистент с function calling ✅
 
-- [ ] Модели: chat_sessions, chat_messages
-- [ ] Эндпоинты: create session, list, get messages, send (SSE)
-- [ ] Ассистент: LLM с tools
-- [ ] Цикл function calling
-- [ ] Стриминг SSE
-- [ ] История диалога
-- [ ] Тесты tools
+- [x] Модели: chat_sessions, chat_messages. Миграции
+- [x] Эндпоинты: create session, list, get messages, send (SSE)
+- [x] Ассистент: LLM с tools
+- [x] Цикл function calling
+- [x] Стриминг SSE
+- [x] История диалога
+- [x] Тесты tools
 
 ---
 
