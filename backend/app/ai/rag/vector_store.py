@@ -8,7 +8,7 @@ class VectorStore(ABC):
         ...
 
     @abstractmethod
-    def upsert(self, collection: str, ids: list[str], vectors: list[list[float]], payloads: list[dict[str, Any]]) -> None:
+    def upsert(self, collection: str, ids: list[str], vectors: list[list[float]], payloads: list[dict[str, Any]], documents: list[str] | None = None) -> None:
         ...
 
     @abstractmethod

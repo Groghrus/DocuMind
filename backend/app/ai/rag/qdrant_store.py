@@ -17,11 +17,16 @@ class QdrantStore(VectorStore):
                 vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),
             )
 
-    def upsert(self, collection: str, ids: list[str], vectors: list[list[float]], payloads: list[dict]) -> None:
-        points = [PointStruct(id=i, vector=v, payload=p) for i, (v, p) in enumerate(zip(vectors, payloads))]
-        # use hash of id string for point id if needed; here we rely on Qdrant auto-id via index
+    def upsert(self, collection: str, ids: list[str], vectors: list[list[float]], payloads: list[dict], documents: list[str] | None = None) -> None:
+        pts_payloads = []
+        for p, d in zip(payloads, documents or [None] * len(payloads)):
+            pp = dict(p)
+            if d is not None:
+                pp["text"] = d
+            pts_payloads.append(pp)
+        points = [PointStruct(id=i, vector=v, payload=p) for i, (v, p) in enumerate(zip(vectors, pts_payloads))]
         self.client.upsert(collection_name=collection, points=points)
 
     def search(self, collection: str, vector: list[float], limit: int = 5) -> list[dict]:
         res = self.client.search(collection_name=collection, query_vector=vector, limit=limit)
-        return [{"id": str(r.id), "score": r.score, "payload": r.payload or {}} for r in res]
+        return [{"id": str(r.id), "score": r.score, "payload": r.payload or {}, "text": (r.payload or {}).get("text", "")} for r in res]

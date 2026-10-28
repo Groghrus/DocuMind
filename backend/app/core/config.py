@@ -21,12 +21,18 @@ class Settings(BaseSettings):
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "documind_chunks"
 
+    openai_api_key: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
+    anthropic_api_key: str = ""
+
     use_n8n: bool = False
     use_dify: bool = False
     vector_db: str = "chroma"
     default_llm_provider: str = "openai"
     default_llm_model: str = "gpt-4o-mini"
+    embedding_provider: str = "openai"   # openai | local
     embedding_model: str = "text-embedding-3-small"
+    local_embedding_model: str = "all-MiniLM-L6-v2"
 
     upload_dir: str = "./uploads"
     max_file_size_mb: int = 20
