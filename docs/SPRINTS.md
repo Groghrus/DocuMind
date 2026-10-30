@@ -64,14 +64,19 @@
 
 ---
 
-## Спринт 5 — n8n + Dify + задачи ⏳
+## Спринт 5 — n8n + Dify + задачи ✅
 
-- [ ] n8n: workflow «документ готов → уведомление»
-- [ ] Backend webhook-эндпоинты для n8n
-- [ ] Модель tasks, CRUD
-- [ ] Интеграция create_task в ассистент
-- [ ] Dify: приложение-агент, evaluation-набор (≥ 20 кейсов)
-- [ ] Эндпоинт /api/admin/metrics
+- [x] Модель tasks, CRUD эндпоинты
+- [x] Интеграция create_task в ассистент
+- [x] Backend webhook-эндпоинты для n8n
+- [x] n8n_service (условный вызов через USE_N8N флаг)
+- [x] Dify_service (заглушка через USE_DIFY флаг)
+- [x] Dify: приложение (Knowledge Retrieval + Chatbot) + база знаний (HQ-Гибрид) настроены
+- [x] Интеграция DocuMind ↔ Dify (webhook/test) 
+- [x] n8n: workflow «документ готов → уведомление» (настройка в UI) 
+  - Локальный аккаунт: admin@local.test / Admin123
+  - Webhook URL: http://localhost:5678/webhook/document-ready
+- [x] Эндпоинт /api/admin/metrics 
 
 ---
 

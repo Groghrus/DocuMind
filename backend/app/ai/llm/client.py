@@ -37,6 +37,18 @@ class LLMClient:
                         self.model, usage.prompt_tokens, usage.completion_tokens, usage.total_tokens)
         return resp.choices[0].message.content or ""
 
+    async def chat_json(self, system: str, user: str) -> dict:
+        raw = await self.chat(system, user, json_mode=True)
+        try:
+            return json.loads(raw)
+        except json.JSONDecodeError:
+            # попытка извлечь JSON из markdown-блоков
+            import re
+            m = re.search(r"\\{.*\\}", raw, re.DOTALL)
+            if m:
+                return json.loads(m.group(0))
+            raise
+
     async def chat_with_tools(self, messages: list[dict], tools: list[dict]) -> Any:
         resp = await self.client.chat.completions.create(
             model=self.model,

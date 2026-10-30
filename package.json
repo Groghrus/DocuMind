@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "cd backend && .venv/Scripts/python -m uvicorn app.main:app --reload --port 8000",
+    "dev": "concurrently -s cmd -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000",
     "dev:frontend": "cd frontend && npm run dev -- -p 3002",
     "dev:frontend:3000": "cd frontend && npm run dev",
     "stop": "kill-port 8000 3002",
     "migrate": "cd backend && .venv/Scripts/alembic upgrade head",
-    "setup:db": "python scripts/setup_db.py"
+    "setup:db": "backend/.venv/Scripts/python.exe scripts/setup_db.py",
+    "seed": "backend/.venv/Scripts/python scripts/seed.py",
+    "n8n": "set DB_TYPE=postgresdb && set DB_POSTGRESDB_HOST=localhost && set DB_POSTGRESDB_PORT=5432 && set DB_POSTGRESDB_DATABASE=n8n && set DB_POSTGRESDB_USER=documind && set DB_POSTGRESDB_PASSWORD=documind && npx n8n start",
+    "n8n:docker": "docker compose up n8n"
   },
   "devDependencies": {
     "concurrently": "^9.0.0",

@@ -101,9 +101,12 @@ async def execute_tool(name: str, arguments: dict[str, Any], db: AsyncSession, u
             return json.dumps({"fields": doc.fields}, ensure_ascii=False, default=str)
 
         if name == "create_task":
-            from app.models.task import Task  # noqa: F401 (placeholder)
-            # tasks table may not exist yet; store in chat context only
-            return json.dumps({"status": "task_created", "title": arguments["title"], "description": arguments.get("description", "")}, ensure_ascii=False)
+            from app.models.task import Task
+            task = Task(user_id=user_id, title=arguments["title"], description=arguments.get("description"))
+            db.add(task)
+            await db.commit()
+            await db.refresh(task)
+            return json.dumps({"status": "task_created", "id": str(task.id), "title": task.title}, ensure_ascii=False)
 
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as exc:  # noqa: BLE001

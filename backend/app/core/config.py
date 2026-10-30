@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     use_n8n: bool = False
     use_dify: bool = False
     vector_db: str = "chroma"
+
+    n8n_webhook_url: str = "http://localhost:5678/webhook"
+    dify_api_url: str = "http://localhost/v1"
+    dify_api_key: str = ""
     default_llm_provider: str = "openai"
     default_llm_model: str = "gpt-4o-mini"
     embedding_provider: str = "openai"   # openai | local
