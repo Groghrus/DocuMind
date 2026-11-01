@@ -1,0 +1,78 @@
+{
+  "common": {
+    "appName": "DocuMind",
+    "tagline": "AI document processing platform",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "noData": "No data",
+    "guestLogin": "Login as guest",
+    "toggleTheme": "Toggle theme",
+    "switchLanguage": "Switch language",
+    "logout": "Logout"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "documents": "Documents",
+    "knowledge": "Knowledge Base",
+    "chat": "Chat",
+    "tasks": "Tasks",
+    "metrics": "Metrics",
+    "settings": "Settings"
+  },
+  "auth": {
+    "loginTitle": "Login to DocuMind",
+    "registerTitle": "Register",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "noAccount": "No account?",
+    "hasAccount": "Already have an account?",
+    "invalidCredentials": "Invalid email or password"
+  },
+  "documents": {
+    "title": "Documents",
+    "upload": "Upload document",
+    "dragDrop": "Drag file here or click to select",
+    "status": "Status",
+    "filename": "Filename",
+    "size": "Size",
+    "type": "Type",
+    "uploaded": "Uploaded",
+    "ready": "Ready",
+    "failed": "Failed",
+    "processing": "Processing..."
+  },
+  "chat": {
+    "title": "Chat",
+    "newSession": "New session",
+    "placeholder": "Type a message...",
+    "send": "Send",
+    "sources": "Sources",
+    "thinking": "Thinking..."
+  },
+  "tasks": {
+    "title": "Tasks",
+    "newTask": "New task",
+    "todo": "To do",
+    "inProgress": "In progress",
+    "done": "Done"
+  },
+  "metrics": {
+    "title": "Metrics",
+    "users": "Users",
+    "documents": "Documents",
+    "tasks": "Tasks",
+    "knowledge": "Knowledge Base",
+    "chatSessions": "Chat Sessions",
+    "chatMessages": "Messages"
+  }
+}

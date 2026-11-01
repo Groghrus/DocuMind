@@ -80,12 +80,19 @@
 
 ---
 
-## Спринт 6 — Frontend + роли + полировка ⏳
+## Спринт 6 — Frontend + роли + полировка 🔄
 
-- [ ] Next.js: login/register, dashboard, documents, knowledge, chat, tasks
-- [ ] Загрузка файлов (drag&drop), прогресс, статус
-- [ ] Чат-интерфейс со стримингом, отображение источников
-- [ ] Дашборд метрик (admin)
+- [x] Next.js: login, dashboard layout
+- [x] i18n RU/EN (cookie-based)
+- [x] Темы: светлая/тёмная Ash (custom ThemeProvider)
+- [x] Иконки Phosphor, цветные иконки в sidebar
+- [x] Sidebar + header
+- [ ] Регистрация
+- [ ] Страница Documents: загрузка файлов (drag&drop), прогресс, статус
+- [ ] Страница Knowledge: поиск по базе знаний
+- [ ] Страница Chat: стриминг SSE, отображение источников
+- [ ] Страница Tasks: список, создание
+- [ ] Дашборд метрик (admin) — визуализация `/api/admin/metrics`
 - [ ] Роли: скрытие admin-страниц
 - [ ] Обработка ошибок, loading, пустые состояния
 - [ ] Документация: README с демо, скриншоты/видео
@@ -103,6 +110,6 @@
 - [ ] MinIO для файлов
 - [ ] Prometheus/Grafana метрики
 - [ ] Экспорт отчётов
-- [ ] Абстракция Vector DB (Chroma/Qdrant) ✅
-- [ ] Флаги USE_N8N / USE_DIFY ✅
-- [ ] Скрипты запуска (start.bat, npm scripts) ✅
+- [x] Абстракция Vector DB (Chroma/Qdrant) ✅
+- [x] Флаги USE_N8N / USE_DIFY ✅
+- [x] Скрипты запуска (start.bat, npm scripts) ✅

@@ -32,6 +32,13 @@ async def main():
             await db.commit()
             print("created admin user: admin@example.com / admin123")
 
+        existing_guest = await db.execute(select(User).where(User.email == "guest@example.com"))
+        if not existing_guest.scalar_one_or_none():
+            guest = User(email="guest@example.com", password_hash=hash_password("guest123"), role=UserRole.user)
+            db.add(guest)
+            await db.commit()
+            print("created guest user: guest@example.com / guest123")
+
     # knowledge base documents
     docs = [
         ("Договор поставки", "ДОГОВОР №100 от 01.01.2024\nЗаказчик: ООО Альфа. Исполнитель: ООО Бета.\nПредмет: поставка оборудования на сумму 2 000 000 руб.\nСрок: 60 дней."),

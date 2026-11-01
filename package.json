@@ -10,7 +10,7 @@
     "stop": "kill-port 8000 3002",
     "migrate": "cd backend && .venv/Scripts/alembic upgrade head",
     "setup:db": "backend/.venv/Scripts/python.exe scripts/setup_db.py",
-    "seed": "backend/.venv/Scripts/python scripts/seed.py",
+    "seed": "backend\\.venv\\Scripts\\python.exe scripts/seed.py",
     "n8n": "set DB_TYPE=postgresdb && set DB_POSTGRESDB_HOST=localhost && set DB_POSTGRESDB_PORT=5432 && set DB_POSTGRESDB_DATABASE=n8n && set DB_POSTGRESDB_USER=documind && set DB_POSTGRESDB_PASSWORD=documind && npx n8n start",
     "n8n:docker": "docker compose up n8n"
   },

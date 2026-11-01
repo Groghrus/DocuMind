@@ -1,0 +1,78 @@
+{
+  "common": {
+    "appName": "DocuMind",
+    "tagline": "AI-платформа обработки документов",
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "email": "Email",
+    "password": "Пароль",
+    "submit": "Отправить",
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "delete": "Удалить",
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "success": "Успешно",
+    "noData": "Нет данных",
+    "guestLogin": "Войти как гость",
+    "toggleTheme": "Переключить тему",
+    "switchLanguage": "Переключить язык",
+    "logout": "Выйти"
+  },
+  "nav": {
+    "dashboard": "Дашборд",
+    "documents": "Документы",
+    "knowledge": "База знаний",
+    "chat": "Чат",
+    "tasks": "Задачи",
+    "metrics": "Метрики",
+    "settings": "Настройки"
+  },
+  "auth": {
+    "loginTitle": "Вход в DocuMind",
+    "registerTitle": "Регистрация",
+    "loginButton": "Войти",
+    "registerButton": "Зарегистрироваться",
+    "noAccount": "Нет аккаунта?",
+    "hasAccount": "Уже есть аккаунт?",
+    "invalidCredentials": "Неверный email или пароль"
+  },
+  "documents": {
+    "title": "Документы",
+    "upload": "Загрузить документ",
+    "dragDrop": "Перетащите файл сюда или нажмите для выбора",
+    "status": "Статус",
+    "filename": "Имя файла",
+    "size": "Размер",
+    "type": "Тип",
+    "uploaded": "Загружен",
+    "ready": "Готов",
+    "failed": "Ошибка",
+    "processing": "Обработка..."
+  },
+  "chat": {
+    "title": "Чат",
+    "newSession": "Новая сессия",
+    "placeholder": "Введите сообщение...",
+    "send": "Отправить",
+    "sources": "Источники",
+    "thinking": "Думаю..."
+  },
+  "tasks": {
+    "title": "Задачи",
+    "newTask": "Новая задача",
+    "todo": "К выполнению",
+    "inProgress": "В работе",
+    "done": "Выполнено"
+  },
+  "metrics": {
+    "title": "Метрики",
+    "users": "Пользователи",
+    "documents": "Документы",
+    "tasks": "Задачи",
+    "knowledge": "База знаний",
+    "chatSessions": "Сессии чата",
+    "chatMessages": "Сообщения"
+  }
+}

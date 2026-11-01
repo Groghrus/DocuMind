@@ -1,3 +1,70 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Ash theme (light) - default */
+:root {
+  --background: #f5f2ee;
+  --foreground: #2a2520;
+  --primary: #8c8277;
+  --primary-foreground: #ffffff;
+  --secondary: #ebe7e2;
+  --secondary-foreground: #5a5248;
+  --muted: #e8e4e0;
+  --muted-foreground: #7a7268;
+  --accent: #ddd8d2;
+  --accent-foreground: #2a2520;
+  --card: #faf8f5;
+  --card-foreground: #2a2520;
+  --border: #d5d0ca;
+  --ring: #8c8277;
+  --sidebar: #f0ece7;
+  --sidebar-foreground: #5a5248;
+  --sidebar-primary: #8c8277;
+  --sidebar-accent: #e8e4e0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent-foreground: #2a2520;
+  --sidebar-border: #d5d0ca;
+  --sidebar-ring: #8c8277;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --popover: #faf8f5;
+  --popover-foreground: #2a2520;
+  --input: #d5d0ca;
+}
+
+/* Ash theme (dark) */
+.dark {
+  --background: #1a1816;
+  --foreground: #e8e4e0;
+  --primary: #8c8277;
+  --primary-foreground: #ffffff;
+  --secondary: #282522;
+  --secondary-foreground: #b0a89e;
+  --muted: #22201c;
+  --muted-foreground: #7a7268;
+  --accent: #302c28;
+  --accent-foreground: #e8e4e0;
+  --card: #1a1816;
+  --card-foreground: #e8e4e0;
+  --border: #35302a;
+  --ring: #8c8277;
+  --sidebar: #12100e;
+  --sidebar-foreground: #7a7268;
+  --sidebar-primary: #8c8277;
+  --sidebar-accent: #282522;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent-foreground: #e8e4e0;
+  --sidebar-border: #35302a;
+  --sidebar-ring: #8c8277;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --popover: #1a1816;
+  --popover-foreground: #e8e4e0;
+  --input: #35302a;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
