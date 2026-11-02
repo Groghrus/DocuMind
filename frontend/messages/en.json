@@ -42,6 +42,7 @@
     "title": "Documents",
     "upload": "Upload document",
     "dragDrop": "Drag file here or click to select",
+    "dragDropActive": "Drop file here",
     "status": "Status",
     "filename": "Filename",
     "size": "Size",
@@ -49,7 +50,14 @@
     "uploaded": "Uploaded",
     "ready": "Ready",
     "failed": "Failed",
-    "processing": "Processing..."
+    "processing": "Processing...",
+    "uploading": "Uploading...",
+    "noDocuments": "No documents yet",
+    "deleteConfirm": "Delete document?",
+    "deleteSuccess": "Document deleted",
+    "uploadSuccess": "Document uploaded",
+    "uploadError": "Upload error",
+    "supportedFormats": "Supported formats: PDF, DOCX, XLSX, TXT"
   },
   "chat": {
     "title": "Chat",

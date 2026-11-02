@@ -17,8 +17,7 @@
     "noData": "Нет данных",
     "guestLogin": "Войти как гость",
     "toggleTheme": "Переключить тему",
-    "switchLanguage": "Переключить язык",
-    "logout": "Выйти"
+    "switchLanguage": "Переключить язык"
   },
   "nav": {
     "dashboard": "Дашборд",
@@ -42,6 +41,7 @@
     "title": "Документы",
     "upload": "Загрузить документ",
     "dragDrop": "Перетащите файл сюда или нажмите для выбора",
+    "dragDropActive": "Отпустите файл здесь",
     "status": "Статус",
     "filename": "Имя файла",
     "size": "Размер",
@@ -49,7 +49,14 @@
     "uploaded": "Загружен",
     "ready": "Готов",
     "failed": "Ошибка",
-    "processing": "Обработка..."
+    "processing": "Обработка...",
+    "uploading": "Загрузка...",
+    "noDocuments": "Документов пока нет",
+    "deleteConfirm": "Удалить документ?",
+    "deleteSuccess": "Документ удалён",
+    "uploadSuccess": "Документ загружен",
+    "uploadError": "Ошибка загрузки",
+    "supportedFormats": "Поддерживаемые форматы: PDF, DOCX, XLSX, TXT"
   },
   "chat": {
     "title": "Чат",

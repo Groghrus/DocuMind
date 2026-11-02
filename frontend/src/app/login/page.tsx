@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { EnvelopeIcon, LockIcon, UserCircleIcon } from '@phosphor-icons/react/ssr';
 import axios from 'axios';
+import { setTokens } from '@/lib/api';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -26,7 +27,7 @@ export default function LoginPage() {
         email: guestEmail || email,
         password: guestPass || password,
       });
-      localStorage.setItem('token', res.data.access_token);
+      setTokens(res.data.access_token, res.data.refresh_token);
       router.push('/dashboard');
     } catch {
       setError(t('invalidCredentials'));
