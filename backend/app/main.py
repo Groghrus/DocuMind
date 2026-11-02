@@ -23,6 +23,7 @@ app.include_router(tasks.router)
 app.include_router(webhooks.router)
 
 
+@app.get("/health")
 @app.get("/api/health")
 async def health():
     return {"status": "ok", "app": settings.app_name, "env": settings.app_env}
