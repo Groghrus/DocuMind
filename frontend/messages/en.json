@@ -95,7 +95,12 @@
     "tasks": "Tasks",
     "knowledge": "Knowledge Base",
     "chatSessions": "Chat Sessions",
-    "chatMessages": "Messages"
+    "chatMessages": "Messages",
+    "byStatus": "By status",
+    "byType": "By type",
+    "byRole": "By role",
+    "generatedAt": "Updated",
+    "noAccess": "Admin access only"
   },
   "knowledge": {
     "title": "Knowledge Base",
@@ -108,5 +113,16 @@
     "score": "Relevance",
     "upload": "Upload document",
     "documents": "Knowledge documents"
+  },
+  "settings": {
+    "title": "Settings",
+    "theme": "Theme",
+    "language": "Language",
+    "profile": "Profile",
+    "email": "Email",
+    "role": "Role",
+    "admin": "Admin",
+    "user": "User",
+    "guest": "Guest"
   }
 }

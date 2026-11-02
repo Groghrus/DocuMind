@@ -95,7 +95,12 @@
     "tasks": "Задачи",
     "knowledge": "База знаний",
     "chatSessions": "Сессии чата",
-    "chatMessages": "Сообщения"
+    "chatMessages": "Сообщения",
+    "byStatus": "По статусам",
+    "byType": "По типам",
+    "byRole": "По ролям",
+    "generatedAt": "Обновлено",
+    "noAccess": "Доступ только для администраторов"
   },
   "knowledge": {
     "title": "База знаний",
@@ -108,5 +113,16 @@
     "score": "Релевантность",
     "upload": "Загрузить документ",
     "documents": "Документы базы знаний"
+  },
+  "settings": {
+    "title": "Настройки",
+    "theme": "Тема",
+    "language": "Язык",
+    "profile": "Профиль",
+    "email": "Email",
+    "role": "Роль",
+    "admin": "Администратор",
+    "user": "Пользователь",
+    "guest": "Гость"
   }
 }

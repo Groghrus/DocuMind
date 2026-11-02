@@ -13,6 +13,7 @@ import {
   GearIcon,
 } from '@phosphor-icons/react/ssr';
 import { LogoutButton } from './logout-button';
+import { getUserRole } from '@/lib/auth';
 
 const navItems = [
   { href: '/dashboard', icon: HouseIcon, key: 'dashboard', color: 'text-blue-500' },
@@ -27,6 +28,13 @@ const navItems = [
 export function Sidebar() {
   const t = useTranslations('nav');
   const pathname = usePathname();
+  const role = getUserRole();
+  const isAdmin = role === 'admin';
+
+  const filteredNavItems = navItems.filter((item) => {
+    if (item.key === 'metrics' && !isAdmin) return false;
+    return true;
+  });
 
   return (
     <aside className="w-64 h-screen border-r border-border bg-sidebar flex flex-col text-sidebar-foreground">
@@ -34,7 +42,7 @@ export function Sidebar() {
         <h1 className="text-xl font-bold text-sidebar-primary">DocuMind</h1>
       </div>
       <nav className="flex-1 p-4 space-y-1">
-        {navItems.map(({ href, icon: Icon, key, color }) => {
+        {filteredNavItems.map(({ href, icon: Icon, key, color }) => {
           const isActive = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
