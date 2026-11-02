@@ -39,6 +39,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
           <button
             onClick={onClose}
             className="p-1.5 rounded-lg hover:bg-accent transition-colors"
+            aria-label="Close"
           >
             <XIcon size={20} />
           </button>

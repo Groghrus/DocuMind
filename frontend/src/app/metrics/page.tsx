@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { Sidebar } from '@/components/sidebar';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { LanguageSwitcher } from '@/components/language-switcher';
-import { getUserRole } from '@/lib/auth';
+import { PageShell } from '@/components/page-shell';
+import { PageHeader } from '@/components/page-header';
+import { LoadingState } from '@/components/ui/loading-state';
+import { Alert } from '@/components/ui/alert';
+import { StatCard, BreakdownCard, NoAccess } from '@/components/features/metrics/metric-cards';
+import { useUser } from '@/hooks/use-user';
 import { api } from '@/lib/api';
 import {
   UsersIcon,
@@ -14,8 +15,6 @@ import {
   CheckSquareIcon,
   DatabaseIcon,
   ChatCircleIcon,
-  ChartBarIcon,
-  LockIcon,
 } from '@phosphor-icons/react/ssr';
 
 interface Metrics {
@@ -36,14 +35,13 @@ interface Metrics {
 export default function MetricsPage() {
   const t = useTranslations('metrics');
   const tc = useTranslations('common');
-  const router = useRouter();
-  const role = getUserRole();
+  const { isAdmin } = useUser();
   const [metrics, setMetrics] = useState<Metrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (role !== 'admin') {
+    if (!isAdmin) {
       setError(t('noAccess'));
       setLoading(false);
       return;
@@ -59,28 +57,7 @@ export default function MetricsPage() {
       }
     };
     fetch();
-  }, [role, t, tc]);
-
-  if (role !== 'admin') {
-    return (
-      <div className="flex min-h-screen bg-background text-foreground">
-        <Sidebar />
-        <main className="flex-1">
-          <header className="h-16 border-b border-border bg-card flex items-center justify-between px-6">
-            <h2 className="text-lg font-semibold">{t('title')}</h2>
-            <div className="flex items-center gap-3">
-              <LanguageSwitcher />
-              <ThemeToggle />
-            </div>
-          </header>
-          <div className="p-6 flex flex-col items-center justify-center mt-20">
-            <LockIcon size={48} className="text-muted-foreground mb-4" />
-            <p className="text-muted-foreground">{t('noAccess')}</p>
-          </div>
-        </main>
-      </div>
-    );
-  }
+  }, [isAdmin, t, tc]);
 
   const statCards = metrics
     ? [
@@ -93,70 +70,35 @@ export default function MetricsPage() {
     : [];
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <Sidebar />
-      <main className="flex-1">
-        <header className="h-16 border-b border-border bg-card flex items-center justify-between px-6">
-          <h2 className="text-lg font-semibold">{t('title')}</h2>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <ThemeToggle />
-          </div>
-        </header>
-        <div className="p-6">
+    <PageShell>
+      <main className="flex-1 flex flex-col min-w-0">
+        <PageHeader title={t('title')} />
+        <div className="p-6 flex-1 overflow-y-auto">
           <h1 className="text-2xl font-bold mb-6">{t('title')}</h1>
 
-          {loading ? (
-            <div className="text-center py-12 text-muted-foreground">{tc('loading')}</div>
+          {!isAdmin ? (
+            <NoAccess />
+          ) : loading ? (
+            <LoadingState>{tc('loading')}</LoadingState>
           ) : error ? (
-            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
-              {error}
-            </div>
+            <Alert variant="destructive">{error}</Alert>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                {statCards.map(({ label, value, icon: Icon, color, detail }) => (
-                  <div key={label} className="bg-card rounded-xl p-6 border border-border">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-muted-foreground">{label}</span>
-                      <Icon size={24} className={color} weight="duotone" />
-                    </div>
-                    <div className="text-3xl font-bold mb-1">{value}</div>
-                    <p className="text-xs text-muted-foreground">{detail}</p>
-                  </div>
+                {statCards.map((card) => (
+                  <StatCard key={card.label} {...card} />
                 ))}
               </div>
 
-              {/* Documents by status */}
               {metrics && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-card rounded-xl p-6 border border-border">
-                    <h3 className="font-semibold mb-3">{t('byStatus')}</h3>
-                    <div className="space-y-2">
-                      {Object.entries(metrics.documents_by_status).map(([status, count]) => (
-                        <div key={status} className="flex items-center justify-between text-sm">
-                          <span className="capitalize">{status}</span>
-                          <span className="font-medium">{count}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="bg-card rounded-xl p-6 border border-border">
-                    <h3 className="font-semibold mb-3">{t('byType')}</h3>
-                    <div className="space-y-2">
-                      {Object.entries(metrics.documents_by_type).map(([type, count]) => (
-                        <div key={type} className="flex items-center justify-between text-sm">
-                          <span className="capitalize">{type}</span>
-                          <span className="font-medium">{count}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <BreakdownCard title={t('byStatus')} items={metrics.documents_by_status} />
+                  <BreakdownCard title={t('byType')} items={metrics.documents_by_type} />
                 </div>
               )}
 
               {metrics && (
-                <p className="text-xs text-muted-foreground mt-4">
+                <p className="text-xs text-muted-foreground">
                   {t('generatedAt')}: {new Date(metrics.generated_at).toLocaleString()}
                 </p>
               )}
@@ -164,6 +106,6 @@ export default function MetricsPage() {
           )}
         </div>
       </main>
-    </div>
+    </PageShell>
   );
 }

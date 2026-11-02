@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { SignOutIcon } from '@phosphor-icons/react/ssr';
 import { clearTokens } from '@/lib/api';
-import { Modal } from './modal';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 
 export function LogoutButton() {
   const t = useTranslations('common');
@@ -29,23 +29,16 @@ export function LogoutButton() {
         {t('logout')}
       </button>
 
-      <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)} title={t('logout')}>
-        <p className="text-muted-foreground mb-4">{t('logoutConfirm')}</p>
-        <div className="flex justify-end gap-2">
-          <button
-            onClick={() => setConfirmOpen(false)}
-            className="px-4 py-2 border border-border rounded-lg hover:bg-accent transition-colors"
-          >
-            {t('cancel')}
-          </button>
-          <button
-            onClick={handleLogout}
-            className="px-4 py-2 bg-destructive text-destructive-foreground rounded-lg hover:opacity-90 transition-colors"
-          >
-            {t('logout')}
-          </button>
-        </div>
-      </Modal>
+      <ConfirmDialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        title={t('logout')}
+        description={t('logoutConfirm')}
+        confirmText={t('logout')}
+        cancelText={t('cancel')}
+        onConfirm={handleLogout}
+        variant="destructive"
+      />
     </>
   );
 }

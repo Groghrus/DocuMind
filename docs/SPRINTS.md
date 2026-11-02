@@ -95,8 +95,15 @@
 - [x] Дашборд метрик (admin) — визуализация `/api/admin/metrics` ✅
 - [x] Роли: скрытие admin-страниц ✅
 - [x] Страница Settings: профиль, тема, язык ✅
+- [x] Favicon для приложения ✅
+- [x] Декомпозиция больших компонентов/страниц ✅
+- [x] Скролл для списков (documents, tasks, chat, knowledge) ✅
+- [x] Переиспользуемые UI-компоненты (Button, Input, Card, Alert, Modal, PageShell и др.) ✅
+- [x] Unit-тесты для компонентов (Jest + React Testing Library) ✅
+- [x] Исправление hydration-ошибок (useMounted, useUser, SSR-safe IDs/dates) ✅
+- [x] Кастомный стилизованный скроллбар ✅
 - [ ] Документация: README с демо, скриншоты/видео
-- [ ] Финальные тесты, линт, CI
+- [ ] CI (GitHub Actions: lint + tests)
 
 ---
 

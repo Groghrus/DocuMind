@@ -7,6 +7,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "DocuMind",
   description: "AI-платформа обработки документов",
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.png', type: 'image/png', sizes: '256x256' },
+    ],
+    shortcut: '/favicon.ico',
+  },
 };
 
 export default async function RootLayout({

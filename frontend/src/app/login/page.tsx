@@ -6,6 +6,9 @@ import { useRouter } from 'next/navigation';
 import { EnvelopeIcon, LockIcon, UserCircleIcon } from '@phosphor-icons/react/ssr';
 import axios from 'axios';
 import { setTokens } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Alert } from '@/components/ui/alert';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
@@ -50,11 +53,11 @@ export default function LoginPage() {
               <label className="block text-sm font-medium mb-1">{tc('email')}</label>
               <div className="relative">
                 <EnvelopeIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-                <input
+                <Input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring focus:border-transparent"
+                  className="pl-10"
                   placeholder="email@example.com"
                 />
               </div>
@@ -63,38 +66,33 @@ export default function LoginPage() {
               <label className="block text-sm font-medium mb-1">{tc('password')}</label>
               <div className="relative">
                 <LockIcon className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-                <input
+                <Input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring focus:border-transparent"
+                  className="pl-10"
                   placeholder="••••••••"
                 />
               </div>
             </div>
 
-            {error && (
-              <p className="text-destructive text-sm">{error}</p>
-            )}
+            {error && <Alert variant="destructive">{error}</Alert>}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-2.5 bg-primary hover:opacity-90 text-primary-foreground rounded-lg font-medium transition-colors disabled:opacity-50"
-            >
+            <Button type="submit" disabled={loading} className="w-full">
               {loading ? tc('loading') : t('loginButton')}
-            </button>
+            </Button>
           </form>
 
           <div className="mt-6 pt-6 border-t border-border">
-            <button
-              onClick={(e) => handleLogin(e as any, 'guest@example.com', 'guest123')}
+            <Button
+              variant="outline"
+              onClick={(e) => handleLogin(e as unknown as React.FormEvent, 'guest@example.com', 'guest123')}
               disabled={loading}
-              className="w-full py-2.5 border border-border rounded-lg font-medium hover:bg-accent transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full"
             >
               <UserCircleIcon size={20} className="text-primary" />
               {tc('guestLogin')}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

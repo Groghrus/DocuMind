@@ -1,18 +1,27 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { Sidebar } from '@/components/sidebar';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { LanguageSwitcher } from '@/components/language-switcher';
+import { PageShell } from '@/components/page-shell';
+import { PageHeader } from '@/components/page-header';
+import { ChatSidebar } from '@/components/features/chat/chat-sidebar';
+import { ChatMessageList } from '@/components/features/chat/chat-message-list';
+import { ChatInput } from '@/components/features/chat/chat-input';
 import { chatApi, ChatSession, ChatMessage } from '@/lib/api';
-import {
-  PlusIcon,
-  PaperPlaneTiltIcon,
-  ChatCircleIcon,
-  BookOpenIcon,
-  SpinnerIcon,
-} from '@phosphor-icons/react/ssr';
+
+let messageIdCounter = 0;
+
+function buildMessage(sessionId: string, role: ChatMessage['role'], content: string): ChatMessage {
+  messageIdCounter += 1;
+  return {
+    id: `${sessionId}-${role}-${messageIdCounter}`,
+    session_id: sessionId,
+    role,
+    content,
+    tool_calls: null,
+    created_at: '',
+  };
+}
 
 export default function ChatPage() {
   const t = useTranslations('chat');
@@ -24,7 +33,7 @@ export default function ChatPage() {
   const [streaming, setStreaming] = useState(false);
   const [streamText, setStreamText] = useState('');
   const [loading, setLoading] = useState(true);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [error, setError] = useState('');
 
   const fetchSessions = useCallback(async () => {
     try {
@@ -34,20 +43,20 @@ export default function ChatPage() {
         setActiveSession(res.data[0].id);
       }
     } catch {
-      // ignore
+      setError(tc('error'));
     } finally {
       setLoading(false);
     }
-  }, [activeSession]);
+  }, [activeSession, tc]);
 
   const fetchMessages = useCallback(async (sessionId: string) => {
     try {
       const res = await chatApi.getMessages(sessionId);
       setMessages(res.data);
     } catch {
-      // ignore
+      setError(tc('error'));
     }
-  }, []);
+  }, [tc]);
 
   useEffect(() => {
     fetchSessions();
@@ -57,10 +66,6 @@ export default function ChatPage() {
     if (activeSession) fetchMessages(activeSession);
   }, [activeSession, fetchMessages]);
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, streamText]);
-
   const createSession = async () => {
     try {
       const res = await chatApi.createSession();
@@ -68,7 +73,7 @@ export default function ChatPage() {
       setActiveSession(res.data.id);
       setMessages([]);
     } catch {
-      // ignore
+      setError(tc('error'));
     }
   };
 
@@ -78,16 +83,9 @@ export default function ChatPage() {
     setInput('');
     setStreaming(true);
     setStreamText('');
+    setError('');
 
-    // Add user message optimistically
-    const userMsg: ChatMessage = {
-      id: crypto.randomUUID(),
-      session_id: activeSession,
-      role: 'user',
-      content,
-      tool_calls: null,
-      created_at: new Date().toISOString(),
-    };
+    const userMsg = buildMessage(activeSession, 'user', content);
     setMessages((prev) => [...prev, userMsg]);
 
     try {
@@ -112,7 +110,6 @@ export default function ChatPage() {
         const { done, value } = await reader.read();
         if (done) break;
         const chunk = decoder.decode(value, { stream: true });
-        // Parse SSE events
         const lines = chunk.split('\n');
         for (const line of lines) {
           if (line.startsWith('data: ')) {
@@ -124,9 +121,6 @@ export default function ChatPage() {
                 fullText += parsed.content;
                 setStreamText(fullText);
               }
-              if (parsed.sources) {
-                // Store sources if needed
-              }
             } catch {
               fullText += data;
               setStreamText(fullText);
@@ -135,29 +129,13 @@ export default function ChatPage() {
         }
       }
 
-      // Add assistant message
-      const assistantMsg: ChatMessage = {
-        id: crypto.randomUUID(),
-        session_id: activeSession,
-        role: 'assistant',
-        content: fullText,
-        tool_calls: null,
-        created_at: new Date().toISOString(),
-      };
+      const assistantMsg = buildMessage(activeSession, 'assistant', fullText);
       setMessages((prev) => [...prev, assistantMsg]);
       setStreamText('');
-    } catch (err) {
-      console.error('Stream error:', err);
+    } catch {
       setMessages((prev) => [
         ...prev,
-        {
-          id: crypto.randomUUID(),
-          session_id: activeSession,
-          role: 'assistant',
-          content: 'Ошибка при получении ответа. Попробуйте ещё раз.',
-          tool_calls: null,
-          created_at: new Date().toISOString(),
-        },
+        buildMessage(activeSession, 'assistant', tc('error')),
       ]);
     } finally {
       setStreaming(false);
@@ -165,116 +143,39 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
-      <Sidebar />
-      <main className="flex-1 flex flex-col">
-        <header className="h-16 border-b border-border bg-card flex items-center justify-between px-6">
-          <h2 className="text-lg font-semibold">{t('title')}</h2>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <ThemeToggle />
+    <PageShell>
+      <main className="flex-1 flex flex-col min-w-0">
+        <PageHeader title={t('title')} />
+        {error && (
+          <div className="px-6 pt-4">
+            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
+              {error}
+            </div>
           </div>
-        </header>
-
+        )}
         <div className="flex flex-1 overflow-hidden">
-          {/* Sessions sidebar */}
-          <div className="w-64 border-r border-border bg-card p-4 overflow-y-auto">
-            <button
-              onClick={createSession}
-              className="w-full flex items-center gap-2 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:opacity-90 transition-colors mb-4"
-            >
-              <PlusIcon size={16} />
-              {t('newSession')}
-            </button>
-            <div className="space-y-1">
-              {sessions.map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => setActiveSession(s.id)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                    activeSession === s.id
-                      ? 'bg-accent text-accent-foreground'
-                      : 'hover:bg-accent/50'
-                  }`}
-                >
-                  {s.title || 'Новая сессия'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Chat area */}
-          <div className="flex-1 flex flex-col">
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-              {loading ? (
-                <div className="text-center text-muted-foreground">{tc('loading')}</div>
-              ) : messages.length === 0 && !streaming ? (
-                <div className="text-center text-muted-foreground mt-20">
-                  <ChatCircleIcon size={48} className="mx-auto mb-3 opacity-50" />
-                  <p>Начните диалог</p>
-                </div>
-              ) : (
-                <>
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                      <div
-                        className={`max-w-[70%] rounded-2xl px-4 py-2.5 ${
-                          msg.role === 'user'
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-card border border-border'
-                        }`}
-                      >
-                        <p className="whitespace-pre-wrap text-sm">{msg.content}</p>
-                      </div>
-                    </div>
-                  ))}
-                  {streaming && streamText && (
-                    <div className="flex justify-start">
-                      <div className="max-w-[70%] rounded-2xl px-4 py-2.5 bg-card border border-border">
-                        <p className="whitespace-pre-wrap text-sm">{streamText}</p>
-                        <span className="inline-block w-2 h-4 bg-primary animate-pulse ml-1" />
-                      </div>
-                    </div>
-                  )}
-                  {streaming && !streamText && (
-                    <div className="flex justify-start">
-                      <div className="rounded-2xl px-4 py-2.5 bg-card border border-border">
-                        <SpinnerIcon size={20} className="animate-spin text-primary" />
-                      </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </>
-              )}
-            </div>
-
-            {/* Input */}
-            <div className="border-t border-border p-4">
-              <div className="flex gap-2 max-w-4xl mx-auto">
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && sendMessage()}
-                  placeholder={t('placeholder')}
-                  disabled={streaming || !activeSession}
-                  className="flex-1 px-4 py-2.5 border border-border rounded-xl bg-input focus:ring-2 focus:ring-ring focus:border-transparent disabled:opacity-50"
-                />
-                <button
-                  onClick={sendMessage}
-                  disabled={streaming || !input.trim() || !activeSession}
-                  className="px-4 py-2.5 bg-primary text-primary-foreground rounded-xl hover:opacity-90 transition-colors disabled:opacity-50"
-                >
-                  <PaperPlaneTiltIcon size={20} />
-                </button>
-              </div>
-            </div>
+          <ChatSidebar
+            sessions={sessions}
+            activeSession={activeSession}
+            onSelect={setActiveSession}
+            onCreate={createSession}
+          />
+          <div className="flex-1 flex flex-col min-w-0">
+            <ChatMessageList
+              messages={messages}
+              loading={loading}
+              streaming={streaming}
+              streamText={streamText}
+            />
+            <ChatInput
+              value={input}
+              onChange={setInput}
+              onSend={sendMessage}
+              disabled={streaming || !activeSession}
+            />
           </div>
         </div>
       </main>
-    </div>
+    </PageShell>
   );
 }
