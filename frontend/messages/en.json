@@ -64,12 +64,12 @@
     "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone."
   },
   "chat": {
-    "title": "Chat",
     "newSession": "New session",
     "placeholder": "Type a message...",
     "send": "Send",
     "sources": "Sources",
-    "thinking": "Thinking..."
+    "thinking": "Thinking...",
+    "title": "Chat"
   },
   "tasks": {
     "title": "Tasks",
@@ -96,5 +96,17 @@
     "knowledge": "Knowledge Base",
     "chatSessions": "Chat Sessions",
     "chatMessages": "Messages"
+  },
+  "knowledge": {
+    "title": "Knowledge Base",
+    "search": "Search",
+    "searchPlaceholder": "Enter query...",
+    "ask": "Ask AI",
+    "answer": "Answer",
+    "sources": "Sources",
+    "noResults": "Nothing found",
+    "score": "Relevance",
+    "upload": "Upload document",
+    "documents": "Knowledge documents"
   }
 }

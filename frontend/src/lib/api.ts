@@ -124,7 +124,55 @@ export const documentsApi = {
   delete: (id: string) => api.delete(`/api/documents/${id}`),
 };
 
-// ── Tasks ──
+// ── Knowledge ──
+export interface SearchHit {
+  chunk_id: string;
+  document_id: string | null;
+  title: string | null;
+  content: string;
+  score: number;
+}
+
+export interface AskResponse {
+  answer: string;
+  sources: SearchHit[];
+}
+
+export const knowledgeApi = {
+  list: () => api.get<{ id: string; title: string; source: string | null; created_at: string }[]>('/api/knowledge/documents'),
+  upload: (file: File, title?: string) => {
+    const form = new FormData();
+    form.append('file', file);
+    if (title) form.append('title', title);
+    return api.post('/api/knowledge/documents', form, { headers: { 'Content-Type': 'multipart/form-data' } });
+  },
+  search: (query: string, limit = 5) => api.post<{ hits: SearchHit[] }>('/api/knowledge/search', { query, limit }),
+  ask: (question: string, limit = 5) => api.post<AskResponse>('/api/knowledge/ask', { question, limit }),
+};
+
+// ── Chat ──
+export interface ChatSession {
+  id: string;
+  title: string | null;
+  created_at: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  session_id: string;
+  role: 'user' | 'assistant' | 'tool';
+  content: string | null;
+  tool_calls: any;
+  created_at: string;
+}
+
+export const chatApi = {
+  createSession: () => api.post<ChatSession>('/api/chat/sessions'),
+  listSessions: () => api.get<ChatSession[]>('/api/chat/sessions'),
+  getMessages: (sessionId: string) => api.get<ChatMessage[]>(`/api/chat/sessions/${sessionId}/messages`),
+  sendMessage: (sessionId: string, content: string) => `${API_URL}/api/chat/sessions/${sessionId}/messages`,
+};
+
 export interface Task {
   id: string;
   title: string;
