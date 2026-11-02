@@ -18,7 +18,10 @@
     "guestLogin": "Login as guest",
     "toggleTheme": "Toggle theme",
     "switchLanguage": "Switch language",
-    "logout": "Logout"
+    "logoutConfirm": "Are you sure you want to log out?",
+    "deleteConfirm": "Delete document?",
+    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone.",
+    "confirm": "Confirm"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -57,7 +60,8 @@
     "deleteSuccess": "Document deleted",
     "uploadSuccess": "Document uploaded",
     "uploadError": "Upload error",
-    "supportedFormats": "Supported formats: PDF, DOCX, XLSX, TXT"
+    "supportedFormats": "Supported formats: PDF, DOCX, XLSX, TXT",
+    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone."
   },
   "chat": {
     "title": "Chat",
@@ -72,7 +76,17 @@
     "newTask": "New task",
     "todo": "To do",
     "inProgress": "In progress",
-    "done": "Done"
+    "done": "Done",
+    "editTask": "Edit task",
+    "taskTitle": "Title",
+    "taskDescription": "Description (optional)",
+    "taskStatus": "Status",
+    "taskTitlePlaceholder": "Task title",
+    "deleteTask": "Delete task?",
+    "deleteTaskText": "Are you sure you want to delete this task?",
+    "taskUpdated": "Task updated",
+    "taskCreated": "Task created",
+    "taskDeleted": "Task deleted"
   },
   "metrics": {
     "title": "Metrics",

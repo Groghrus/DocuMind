@@ -30,13 +30,13 @@ export function LogoutButton() {
       </button>
 
       <Modal open={confirmOpen} onClose={() => setConfirmOpen(false)} title={t('logout')}>
-        <p className="text-muted-foreground mb-4">Вы уверены, что хотите выйти?</p>
+        <p className="text-muted-foreground mb-4">{t('logoutConfirm')}</p>
         <div className="flex justify-end gap-2">
           <button
             onClick={() => setConfirmOpen(false)}
             className="px-4 py-2 border border-border rounded-lg hover:bg-accent transition-colors"
           >
-            Отмена
+            {t('cancel')}
           </button>
           <button
             onClick={handleLogout}

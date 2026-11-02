@@ -14,7 +14,7 @@ import {
   CheckCircleIcon,
   ClockIcon,
   KanbanIcon,
-  SpinnerIcon,
+  HourglassIcon,
 } from '@phosphor-icons/react/ssr';
 
 const statusColors: Record<string, string> = {
@@ -25,7 +25,7 @@ const statusColors: Record<string, string> = {
 
 const statusIcons: Record<string, React.ReactNode> = {
   todo: <ClockIcon size={16} />,
-  in_progress: <SpinnerIcon size={16} className="animate-spin" />,
+  in_progress: <HourglassIcon size={16} />,
   done: <CheckCircleIcon size={16} weight="fill" />,
 };
 
@@ -87,13 +87,13 @@ export default function TasksPage() {
           description: formDescription || undefined,
           status: formStatus,
         });
-        setSuccess('Задача обновлена');
+        setSuccess(t('taskUpdated'));
       } else {
         await tasksApi.create({
           title: formTitle,
           description: formDescription || undefined,
         });
-        setSuccess('Задача создана');
+        setSuccess(t('taskCreated'));
       }
       setModalOpen(false);
       await fetchTasks();
@@ -104,14 +104,21 @@ export default function TasksPage() {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Удалить задачу?')) return;
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDelete = async () => {
+    if (!deleteId) return;
+    setDeleting(true);
     try {
-      await tasksApi.delete(id);
-      setSuccess('Задача удалена');
+      await tasksApi.delete(deleteId);
+      setSuccess(t('taskDeleted'));
+      setDeleteId(null);
       await fetchTasks();
     } catch {
       setError(tc('error'));
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -203,7 +210,7 @@ export default function TasksPage() {
                                 <PencilSimpleIcon size={14} />
                               </button>
                               <button
-                                onClick={() => handleDelete(task.id)}
+                                onClick={() => setDeleteId(task.id)}
                                 className="p-1 rounded hover:bg-destructive/10 text-destructive"
                               >
                                 <TrashIcon size={14} />
@@ -239,40 +246,40 @@ export default function TasksPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editingTask ? 'Редактировать задачу' : 'Новая задача'}
+        title={editingTask ? t('editTask') : t('newTask')}
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Название</label>
+            <label className="block text-sm font-medium mb-1">{t("taskTitle")}</label>
             <input
               type="text"
               value={formTitle}
               onChange={(e) => setFormTitle(e.target.value)}
               className="w-full px-3 py-2 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring focus:border-transparent"
-              placeholder="Название задачи"
+              placeholder={t("taskTitlePlaceholder")}
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Описание</label>
+            <label className="block text-sm font-medium mb-1">{t("taskDescription")}</label>
             <textarea
               value={formDescription}
               onChange={(e) => setFormDescription(e.target.value)}
               className="w-full px-3 py-2 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring focus:border-transparent"
               rows={3}
-              placeholder="Описание (необязательно)"
+              placeholder={t("taskDescription")}
             />
           </div>
           {editingTask && (
             <div>
-              <label className="block text-sm font-medium mb-1">Статус</label>
+              <label className="block text-sm font-medium mb-1">{t("taskStatus")}</label>
               <select
                 value={formStatus}
                 onChange={(e) => setFormStatus(e.target.value)}
                 className="w-full px-3 py-2 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring"
               >
-                <option value="todo">К выполнению</option>
-                <option value="in_progress">В работе</option>
-                <option value="done">Выполнено</option>
+                <option value="todo">{t("todo")}</option>
+                <option value="in_progress">{t("inProgress")}</option>
+                <option value="done">{t("done")}</option>
               </select>
             </div>
           )}
@@ -293,6 +300,31 @@ export default function TasksPage() {
           </div>
         </div>
       </Modal>
+
+      {/* Delete confirmation modal */}
+      <Modal
+        open={!!deleteId}
+        onClose={() => setDeleteId(null)}
+        title={t('deleteTask')}
+      >
+        <p className="text-muted-foreground mb-4">{t('deleteTaskText')}</p>
+        <div className="flex justify-end gap-2">
+          <button
+            onClick={() => setDeleteId(null)}
+            className="px-4 py-2 border border-border rounded-lg hover:bg-accent transition-colors"
+          >
+            {tc('cancel')}
+          </button>
+          <button
+            onClick={handleDelete}
+            disabled={deleting}
+            className="px-4 py-2 bg-destructive text-destructive-foreground rounded-lg hover:opacity-90 transition-colors disabled:opacity-50"
+          >
+            {deleting ? tc('loading') : tc('delete')}
+          </button>
+        </div>
+      </Modal>
+
     </div>
   );
 }

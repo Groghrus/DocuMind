@@ -254,9 +254,7 @@ export default function DocumentsPage() {
         onClose={() => setDeleteId(null)}
         title={t('deleteConfirm')}
       >
-        <p className="text-muted-foreground mb-4">
-          Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить.
-        </p>
+        <p className="text-muted-foreground mb-4">{t('deleteConfirmText')}</p>
         <div className="flex justify-end gap-2">
           <button
             onClick={() => setDeleteId(null)}

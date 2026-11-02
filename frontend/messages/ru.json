@@ -17,7 +17,11 @@
     "noData": "Нет данных",
     "guestLogin": "Войти как гость",
     "toggleTheme": "Переключить тему",
-    "switchLanguage": "Переключить язык"
+    "switchLanguage": "Переключить язык",
+    "logoutConfirm": "Вы уверены, что хотите выйти?",
+    "deleteConfirm": "Удалить документ?",
+    "deleteConfirmText": "Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить.",
+    "confirm": "Подтвердить"
   },
   "nav": {
     "dashboard": "Дашборд",
@@ -56,7 +60,8 @@
     "deleteSuccess": "Документ удалён",
     "uploadSuccess": "Документ загружен",
     "uploadError": "Ошибка загрузки",
-    "supportedFormats": "Поддерживаемые форматы: PDF, DOCX, XLSX, TXT"
+    "supportedFormats": "Поддерживаемые форматы: PDF, DOCX, XLSX, TXT",
+    "deleteConfirmText": "Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить."
   },
   "chat": {
     "title": "Чат",
@@ -71,7 +76,17 @@
     "newTask": "Новая задача",
     "todo": "К выполнению",
     "inProgress": "В работе",
-    "done": "Выполнено"
+    "done": "Выполнено",
+    "editTask": "Редактировать задачу",
+    "taskTitle": "Название",
+    "taskDescription": "Описание (необязательно)",
+    "taskStatus": "Статус",
+    "taskTitlePlaceholder": "Название задачи",
+    "deleteTask": "Удалить задачу?",
+    "deleteTaskText": "Вы уверены, что хотите удалить эту задачу?",
+    "taskUpdated": "Задача обновлена",
+    "taskCreated": "Задача создана",
+    "taskDeleted": "Задача удалена"
   },
   "metrics": {
     "title": "Метрики",
