@@ -36,6 +36,16 @@ async def get_messages(db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UU
     return list(result.scalars().all())
 
 
+async def delete_session(db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UUID) -> bool:
+    sess = await db.execute(select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == user_id))
+    session = sess.scalar_one_or_none()
+    if session is None:
+        return False
+    await db.delete(session)
+    await db.commit()
+    return True
+
+
 async def stream_chat(session_id: uuid.UUID, user_message: str, db: AsyncSession, user_id: uuid.UUID) -> AsyncGenerator[str, None]:
     """Yield SSE-formatted chunks."""
     # verify session ownership

@@ -159,6 +159,18 @@ export default function ChatPage() {
             activeSession={activeSession}
             onSelect={setActiveSession}
             onCreate={createSession}
+            onDelete={async (id) => {
+              try {
+                await chatApi.deleteSession(id);
+                setSessions((prev) => prev.filter((s) => s.id !== id));
+                if (activeSession === id) {
+                  setActiveSession(null);
+                  setMessages([]);
+                }
+              } catch {
+                setError(tc('error'));
+              }
+            }}
           />
           <div className="flex-1 flex flex-col min-w-0">
             <ChatMessageList

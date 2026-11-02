@@ -41,6 +41,7 @@ export default function MetricsPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    setError('');
     if (!isAdmin) {
       setError(t('noAccess'));
       setLoading(false);

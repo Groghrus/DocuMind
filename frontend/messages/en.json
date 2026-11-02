@@ -116,7 +116,9 @@
     "noResults": "Nothing found",
     "score": "Relevance",
     "upload": "Upload document",
-    "documents": "Knowledge documents"
+    "documents": "Knowledge documents",
+    "uploadSuccess": "Document uploaded and indexed",
+    "uploadError": "Failed to upload document"
   },
   "settings": {
     "title": "Settings",

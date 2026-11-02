@@ -24,6 +24,13 @@ async def list_sessions(user: User = Depends(get_current_user), db: AsyncSession
     return await assistant_service.list_sessions(db, user.id)
 
 
+@router.delete("/sessions/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_session(session_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
+    ok = await assistant_service.delete_session(db, session_id, user.id)
+    if not ok:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
+
+
 @router.get("/sessions/{session_id}/messages", response_model=list[ChatMessageResponse])
 async def get_messages(session_id: uuid.UUID, user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     return await assistant_service.get_messages(db, session_id, user.id)

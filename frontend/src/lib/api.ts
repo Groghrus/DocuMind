@@ -12,6 +12,19 @@ export function getToken() {
   return localStorage.getItem('token');
 }
 
+export function isTokenExpired(token: string | null): boolean {
+  if (!token) return true;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    const exp = payload.exp;
+    if (!exp) return false;
+    // Refresh if expires within 2 minutes
+    return Date.now() >= (exp * 1000) - 120000;
+  } catch {
+    return true;
+  }
+}
+
 export function getRefreshToken() {
   if (typeof window === 'undefined') return null;
   return localStorage.getItem('refresh_token');
@@ -171,6 +184,7 @@ export const chatApi = {
   listSessions: () => api.get<ChatSession[]>('/api/chat/sessions'),
   getMessages: (sessionId: string) => api.get<ChatMessage[]>(`/api/chat/sessions/${sessionId}/messages`),
   sendMessage: (sessionId: string, content: string) => `${API_URL}/api/chat/sessions/${sessionId}/messages`,
+  deleteSession: (sessionId: string) => api.delete(`/api/chat/sessions/${sessionId}`),
 };
 
 export interface Task {

@@ -102,6 +102,11 @@
 - [x] Unit-тесты для компонентов (Jest + React Testing Library) ✅
 - [x] Исправление hydration-ошибок (useMounted, useUser, SSR-safe IDs/dates) ✅
 - [x] Кастомный стилизованный скроллбар ✅
+- [x] Удаление сессий чата ✅
+- [x] Исправлен noAccess для админа на странице метрик ✅
+- [x] Кнопка загрузки документа в базу знаний ✅
+- [x] Кнопка очистки поиска ✅
+- [x] Страницы ошибок (error.tsx, not-found.tsx) ✅
 - [ ] Документация: README с демо, скриншоты/видео
 - [ ] CI (GitHub Actions: lint + tests)
 

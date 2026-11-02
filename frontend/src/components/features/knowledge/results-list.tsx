@@ -11,12 +11,13 @@ interface ResultsListProps {
   answer: string;
   query: string;
   loading: boolean;
+  hasSearched: boolean;
 }
 
-export function ResultsList({ results, answer, query, loading }: ResultsListProps) {
+export function ResultsList({ results, answer, query, loading, hasSearched }: ResultsListProps) {
   const t = useTranslations('knowledge');
 
-  if (!loading && results.length === 0 && query && !answer) {
+  if (hasSearched && !loading && results.length === 0 && query && !answer) {
     return (
       <EmptyState
         icon={<DatabaseIcon size={48} />}
