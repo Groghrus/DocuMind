@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 from app.core.config import settings
 
 
-ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".png", ".jpg", ".jpeg"}
+ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".txt", ".png", ".jpg", ".jpeg"}
 MAX_FILE_SIZE = settings.max_file_size_mb * 1024 * 1024
 
 
@@ -46,6 +46,11 @@ def extract_xlsx(path: str) -> str:
     return "\n".join(parts).strip()
 
 
+def extract_txt(path: str) -> str:
+    with open(path, "r", encoding="utf-8") as f:
+        return f.read().strip()
+
+
 def extract_text(path: str) -> str:
     ext = Path(path).suffix.lower()
     if ext == ".pdf":
@@ -54,6 +59,8 @@ def extract_text(path: str) -> str:
         return extract_docx(path)
     if ext == ".xlsx":
         return extract_xlsx(path)
+    if ext == ".txt":
+        return extract_txt(path)
     raise ValueError(f"No extractor for {ext}")
 
 

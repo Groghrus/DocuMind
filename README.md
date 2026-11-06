@@ -35,6 +35,7 @@ pip install -r requirements.txt
 # БД (PostgreSQL должен быть запущен)
 python ..\scripts\setup_db.py
 alembic upgrade head
+backend\.venv\Scripts\python ..\scripts\seed.py   # загрузить тестовые данные (опционально)
 
 # Фронтенд
 cd ..\frontend

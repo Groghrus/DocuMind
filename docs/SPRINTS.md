@@ -1,139 +1,127 @@
 # План спринтов — DocuMind
 
-6 спринтов по 1–2 недели. Каждый спринт имеет цель, задачи и критерии готовности (DoD).
+Статусы: ✅ Done · 🔄 In Progress · ⏳ Pending
 
 ---
 
-## Спринт 0 — Подготовка (3–5 дней)
+## Спринт 0 — Подготовка ✅
 
-**Цель:** готовая инфраструктура и скелет проекта.
-
-**Задачи:**
-- Создать репозиторий, структуру каталогов (см. README).
-- Настроить Docker Compose: postgres, qdrant, backend (скелет), frontend (скелет).
-- Настроить линтеры/форматтеры: ruff, black, eslint, prettier.
-- Настроить GitHub Actions: lint + tests.
-- Создать `.env.example`, Makefile.
-- Написать README, ARCHITECTURE, REQUIREMENTS.
-
-**DoD:** `docker compose up` поднимает postgres + qdrant + backend (health-check OK) + frontend (страница открывается). CI зелёный.
+- [x] Создать репозиторий, структуру каталогов
+- [x] Настроить Docker Compose: postgres, qdrant, backend, frontend
+- [x] Настроить линтеры/форматтеры
+- [x] Настроить GitHub Actions: lint + tests
+- [x] Создать `.env.example`, Makefile
+- [x] Написать README, ARCHITECTURE, REQUIREMENTS
 
 ---
 
-## Спринт 1 — Backend-фундамент и документы (1.5 недели)
+## Спринт 1 — Backend-фундамент и документы ✅
 
-**Цель:** загрузка и извлечение текста из документов.
-
-**Задачи:**
-- FastAPI-скелет: config (pydantic-settings), logging (structlog), CORS, health-check.
-- SQLAlchemy модели: users, documents. Alembic миграции.
-- Auth: регистрация/логин, JWT (access+refresh), роли.
-- Эндпоинты документов: upload (multipart), list, get, status, delete.
-- Валидация файлов (расширение, MIME, размер).
-- Extractors: PDF (PyMuPDF), DOCX (python-docx), XLSX (openpyxl).
-- OCR для сканов (Tesseract) — опционально, можно отложить.
-- Async-обработка документа (BackgroundTasks или Celery-lite через asyncio).
-- Статусы: uploaded → extracting → ready/failed.
-- Unit-тесты extractors + API (pytest).
-
-**DoD:** можно загрузить PDF/DOCX/XLSX → получить извлечённый текст и статус. Тесты зелёные.
+- [x] FastAPI-скелет: config, logging, CORS, health-check
+- [x] SQLAlchemy модели: users, documents. Alembic миграции
+- [x] Auth: регистрация/логин, JWT, роли
+- [x] Эндпоинты документов: upload, list, get, status, delete
+- [x] Валидация файлов (расширение, MIME, размер)
+- [x] Extractors: PDF (PyMuPDF), DOCX (python-docx), XLSX (openpyxl)
+- [x] Async-обработка документа + статусы
+- [x] Unit-тесты (базовые)
 
 ---
 
-## Спринт 2 — Классификация и извлечение полей (1 неделя)
+## Спринт 2 — Классификация и извлечение полей ✅
 
-**Цель:** LLM-анализ документов.
-
-**Задачи:**
-- Интеграция с LLM API (OpenAI/Anthropic): клиент, ретраи, логирование токенов.
-- Промпт классификации документа (doc_type).
-- Промпт извлечения полей → Pydantic-схема (structured output).
-- Pipeline: extract → classify → extract_fields → status=ready, сохранение в БД.
-- Обработка ошибок LLM (timeout, rate limit) → status=failed + error.
-- Тесты: мок LLM, проверка схем.
-
-**DoD:** загруженный документ получает doc_type и структурированные поля (контрагент, дата, сумма, предмет). Логи токенов.
+- [x] Интеграция с LLM API (OpenAI-compatible, Groq)
+- [x] Промпт классификации документа (doc_type)
+- [x] Промпт извлечения полей → Pydantic-схема
+- [x] Pipeline: extract → classify → extract_fields → ready
+- [x] Обработка ошибок LLM
+- [x] Логирование токенов
+- [x] Тесты (ручные, через API)
 
 ---
 
-## Спринт 3 — RAG-ядро (1.5 недели)
+## Спринт 3 — RAG-ядро ✅
 
-**Цель:** поиск по базе знаний с ответами и цитированием.
-
-**Задачи:**
-- Chunking (настраиваемый size/overlap).
-- Embeddings (OpenAI text-embedding-3-small или локальная).
-- Qdrant: коллекция, upsert, search.
-- Модели: knowledge_documents, chunks. Миграции.
-- Эндпоинты: upload+index документа в базу знаний, search (query → chunks), list.
-- RAG-pipeline: embed query → vector search (top-k) → build context → LLM ответ с цитатами.
-- Эндпоинт `/api/knowledge/ask` (вопрос → ответ + источники).
-- Тесты retrieval + интеграционный тест RAG.
-
-**DoD:** можно загрузить регламент/договор → задать вопрос → получить ответ с указанием источника (документ + чанк).
+- [x] Модели: knowledge_documents, chunks. Миграции
+- [x] Chunking (настраиваемый size/overlap)
+- [x] Embeddings (OpenAI / локальные через sentence-transformers)
+- [x] Vector DB: Chroma (in-process) / Qdrant (абстракция + фабрика)
+- [x] Эндпоинты: upload+index, search, ask
+- [x] RAG-pipeline: embed query → vector search → LLM ответ с цитатами
+- [x] Тесты retrieval + интеграционный тест RAG
 
 ---
 
-## Спринт 4 — AI-ассистент с function calling (1.5 недели)
+## Спринт 4 — AI-ассистент с function calling ✅
 
-**Цель:** чат-ассистент, вызывающий инструменты.
-
-**Задачи:**
-- Модели: chat_sessions, chat_messages.
-- Эндпоинты: create session, list, get messages, send message (SSE stream).
-- Ассистент: LLM с tools (search_knowledge_base, search_user_documents, extract_document_fields, create_task, send_notification).
-- Цикл function calling: LLM → tool call → выполнение → результат → LLM → финальный ответ.
-- Стриминг SSE.
-- История диалога (последние N сообщений в контексте).
-- Тесты tools.
-
-**DoD:** в чате можно задать вопрос по документам, попросить извлечь поля, создать задачу — ассистент вызывает tools и отвечает. Стриминг работает.
+- [x] Модели: chat_sessions, chat_messages. Миграции
+- [x] Эндпоинты: create session, list, get messages, send (SSE)
+- [x] Ассистент: LLM с tools
+- [x] Цикл function calling
+- [x] Стриминг SSE
+- [x] История диалога
+- [x] Тесты tools
 
 ---
 
-## Спринт 5 — n8n + Dify + задачи (1.5 недели)
+## Спринт 5 — n8n + Dify + задачи ✅
 
-**Цель:** автоматизация и evaluation.
-
-**Задачи:**
-- n8n: поднять сервис, создать workflow «документ готов → уведомление в Telegram».
-- n8n: workflow «новый документ по email/webhook → обработка → уведомление».
-- Backend webhook-эндпоинты для n8n.
-- Модель tasks, эндпоинты CRUD.
-- Интеграция create_task в ассистент.
-- Dify: поднять сервис, создать приложение-агент, загрузить тест-кейсы (≥ 20).
-- Dify: запуск evaluation, сбор метрик (точность, источники, latency).
-- Эндпоинт `/api/admin/metrics`.
-
-**DoD:** n8n-workflow реально шлёт уведомление; Dify evaluation-набор запускается и показывает метрики; задачи создаются из чата.
+- [x] Модель tasks, CRUD эндпоинты
+- [x] Интеграция create_task в ассистент
+- [x] Backend webhook-эндпоинты для n8n
+- [x] n8n_service (условный вызов через USE_N8N флаг)
+- [x] Dify_service (заглушка через USE_DIFY флаг)
+- [x] Dify: приложение (Knowledge Retrieval + Chatbot) + база знаний (HQ-Гибрид) настроены
+- [x] Интеграция DocuMind ↔ Dify (webhook/test) 
+- [x] n8n: workflow «документ готов → уведомление» (настройка в UI) 
+  - Локальный аккаунт: admin@local.test / Admin123
+  - Webhook URL: http://localhost:5678/webhook/document-ready
+- [x] Эндпоинт /api/admin/metrics 
 
 ---
 
-## Спринт 6 — Frontend + роли + полировка (2 недели)
+## Спринт 6 — Frontend + роли + полировка 🔄
 
-**Цель:** готовый web-интерфейс и финальная полировка.
-
-**Задачи:**
-- Next.js: страницы login/register, dashboard, documents, knowledge, chat, tasks.
-- Загрузка файлов (drag&drop), прогресс, статус.
-- Чат-интерфейс со стримингом, отображение источников.
-- Дашборд метрик (admin).
-- Роли: скрытие admin-страниц для user.
-- Обработка ошибок, loading-состояния, пустые состояния.
-- Документация: README с демо, архитектурная схема, скриншоты/видео.
-- Финальные тесты, линт, CI.
-
-**DoD:** полный пользовательский сценарий работает через UI; демо-видео записано; репозиторий готов к показу.
+- [x] Next.js: login, dashboard layout
+- [x] i18n RU/EN (cookie-based)
+- [x] Темы: светлая/тёмная Ash (custom ThemeProvider)
+- [x] Иконки Phosphor, цветные иконки в sidebar
+- [x] Sidebar + header
+- [ ] Регистрация
+- [x] Страница Documents: загрузка файлов (drag&drop), прогресс, статус 
+- [x] Страница Knowledge: поиск по базе знаний ✅
+- [x] Страница Chat: стриминг SSE, отображение источников ✅
+- [x] Страница Tasks: список, создание (CRUD с модальными окнами) 
+- [x] Дашборд метрик (admin) — визуализация `/api/admin/metrics` ✅
+- [x] Роли: скрытие admin-страниц ✅
+- [x] Страница Settings: профиль, тема, язык ✅
+- [x] Favicon для приложения ✅
+- [x] Декомпозиция больших компонентов/страниц ✅
+- [x] Скролл для списков (documents, tasks, chat, knowledge) ✅
+- [x] Переиспользуемые UI-компоненты (Button, Input, Card, Alert, Modal, PageShell и др.) ✅
+- [x] Unit-тесты для компонентов (Jest + React Testing Library) ✅
+- [x] Исправление hydration-ошибок (useMounted, useUser, SSR-safe IDs/dates) ✅
+- [x] Кастомный стилизованный скроллбар ✅
+- [x] Удаление сессий чата ✅
+- [x] Исправлен noAccess для админа на странице метрик ✅
+- [x] Кнопка загрузки документа в базу знаний ✅
+- [x] Кнопка очистки поиска ✅
+- [x] Страницы ошибок (error.tsx, not-found.tsx) ✅
+- [ ] Документация: README с демо, скриншоты/видео
+- [ ] CI (GitHub Actions: lint + tests)
 
 ---
 
 ## После MVP (backlog)
 
-- OCR для сканов (PaddleOCR).
-- Hybrid search (BM25 + vector).
-- Reranking (cross-encoder).
-- Multi-tenancy.
-- Локальные модели (Ollama).
-- MinIO для файлов.
-- Prometheus/Grafana метрики.
-- Экспорт отчётов.
+- [ ] OCR для сканов (PaddleOCR)
+- [ ] Hybrid search (BM25 + vector)
+- [ ] Reranking (cross-encoder)
+- [ ] Multi-tenancy
+- [ ] Локальные модели (Ollama)
+- [ ] MinIO для файлов
+- [ ] Prometheus/Grafana метрики
+- [ ] Экспорт отчётов
+- [x] Абстракция Vector DB (Chroma/Qdrant) ✅
+- [x] Флаги USE_N8N / USE_DIFY ✅
+- [x] Скрипты запуска (start.bat, npm scripts) ✅
