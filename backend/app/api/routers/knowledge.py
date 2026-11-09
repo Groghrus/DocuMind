@@ -50,18 +50,23 @@ async def list_knowledge_documents(user: User = Depends(get_current_user), db: A
 
 @router.post("/search", response_model=SearchResponse)
 async def search(req: SearchRequest, user: User = Depends(get_current_user)):
-    hits = await knowledge_service.search_knowledge(req.query, limit=req.limit)
-    out = []
-    for h in hits:
-        payload = h.get("payload", {}) or {}
-        out.append(SearchHit(
-            chunk_id=h.get("id", ""),
-            document_id=payload.get("doc_id"),
-            title=payload.get("title"),
-            content=h.get("text") or "",
-            score=h.get("score", 0.0),
-        ))
-    return SearchResponse(hits=out)
+    try:
+        hits = await knowledge_service.search_knowledge(req.query, limit=req.limit)
+        out = []
+        for h in hits:
+            payload = h.get("payload", {}) or {}
+            out.append(SearchHit(
+                chunk_id=h.get("id", ""),
+                document_id=payload.get("doc_id"),
+                title=payload.get("title"),
+                content=h.get("text") or "",
+                score=h.get("score", 0.0),
+            ))
+        return SearchResponse(hits=out)
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc))
 
 
 @router.post("/ask", response_model=AskResponse)

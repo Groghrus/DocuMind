@@ -41,13 +41,18 @@ async def index_document(db: AsyncSession, title: str, text: str, source: str | 
 
 
 async def search_knowledge(query: str, limit: int = 5) -> list[dict]:
-    embedder = EmbeddingClient()
-    vectors = await embedder.embed([query])
-    store = get_vector_store()
-    store.ensure_collection(COLLECTION, len(vectors[0]))
-    hits = store.search(COLLECTION, vectors[0], limit=limit)
-    # enrich with title from payload
-    return hits
+    try:
+        embedder = EmbeddingClient()
+        vectors = await embedder.embed([query])
+        store = get_vector_store()
+        store.ensure_collection(COLLECTION, len(vectors[0]))
+        hits = store.search(COLLECTION, vectors[0], limit=limit)
+        # enrich with title from payload
+        return hits
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise
 
 
 async def ask_question(question: str, limit: int = 5) -> tuple[str, list[dict]]:
