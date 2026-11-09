@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://documind:documind@localhost:5432/documind"
     qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str = ""
     qdrant_collection: str = "documind_chunks"
 
     openai_api_key: str = ""

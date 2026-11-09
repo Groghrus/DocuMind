@@ -7,7 +7,10 @@ from app.core.config import settings
 
 class QdrantStore(VectorStore):
     def __init__(self) -> None:
-        self.client = QdrantClient(url=settings.qdrant_url)
+        if settings.qdrant_api_key:
+            self.client = QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
+        else:
+            self.client = QdrantClient(url=settings.qdrant_url)
 
     def ensure_collection(self, name: str, vector_size: int) -> None:
         collections = [c.name for c in self.client.get_collections().collections]
@@ -28,5 +31,6 @@ class QdrantStore(VectorStore):
         self.client.upsert(collection_name=collection, points=points)
 
     def search(self, collection: str, vector: list[float], limit: int = 5) -> list[dict]:
-        res = self.client.search(collection_name=collection, query_vector=vector, limit=limit)
-        return [{"id": str(r.id), "score": r.score, "payload": r.payload or {}, "text": (r.payload or {}).get("text", "")} for r in res]
+        res = self.client.query_points(collection_name=collection, query=vector, limit=limit)
+        points = res.points if hasattr(res, "points") else res
+        return [{"id": str(r.id), "score": r.score, "payload": r.payload or {}, "text": (r.payload or {}).get("text", "")} for r in points]
