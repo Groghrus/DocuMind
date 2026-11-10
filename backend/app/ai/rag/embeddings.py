@@ -13,6 +13,8 @@ class EmbeddingClient:
     async def embed(self, texts: list[str]) -> list[list[float]]:
         if self.provider == "local":
             return await asyncio.to_thread(self._embed_local, texts)
+        if self.provider == "huggingface":
+            return await self._embed_huggingface(texts)
         return await self._embed_openai(texts)
 
     def _embed_local(self, texts: list[str]) -> list[list[float]]:
@@ -27,3 +29,18 @@ class EmbeddingClient:
         client = AsyncOpenAI(api_key=settings.openai_api_key, base_url=settings.openai_base_url)
         resp = await client.embeddings.create(model=self.model, input=texts)
         return [d.embedding for d in resp.data]
+
+    async def _embed_huggingface(self, texts: list[str]) -> list[list[float]]:
+        import httpx
+        url = f"https://api-inference.huggingface.co/pipeline/feature-extraction/{self.local_model}"
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(url, json={"inputs": texts})
+            resp.raise_for_status()
+            data = resp.json()
+            # HF returns list of vectors for each input
+            if isinstance(data, list) and len(data) > 0 and isinstance(data[0], list):
+                return data
+            # Single text returns single vector
+            if isinstance(data, list) and len(data) > 0 and isinstance(data[0], float):
+                return [data]
+            raise ValueError("Unexpected HF response format")
