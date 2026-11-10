@@ -1,11 +1,10 @@
-import chromadb
-
 from app.ai.rag.vector_store import VectorStore
 from app.core.config import settings
 
 
 class ChromaStore(VectorStore):
     def __init__(self) -> None:
+        import chromadb
         self.client = chromadb.PersistentClient(path="./chroma_data")
 
     def ensure_collection(self, name: str, vector_size: int) -> None:
