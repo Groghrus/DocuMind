@@ -35,9 +35,11 @@ class Settings(BaseSettings):
     dify_api_key: str = ""
     default_llm_provider: str = "openai"
     default_llm_model: str = "gpt-4o-mini"
-    embedding_provider: str = "openai"   # openai | local
+    embedding_provider: str = "openai"   # openai | local | huggingface | jina
     embedding_model: str = "text-embedding-3-small"
     local_embedding_model: str = "all-MiniLM-L6-v2"
+    jina_api_key: str = ""
+    jina_embedding_model: str = "jina-embeddings-v3"
 
     upload_dir: str = "./uploads"
     max_file_size_mb: int = 20

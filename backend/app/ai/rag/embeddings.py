@@ -15,6 +15,8 @@ class EmbeddingClient:
             return await asyncio.to_thread(self._embed_local, texts)
         if self.provider == "huggingface":
             return await self._embed_huggingface(texts)
+        if self.provider == "jina":
+            return await self._embed_jina(texts)
         return await self._embed_openai(texts)
 
     def _embed_local(self, texts: list[str]) -> list[list[float]]:
@@ -44,3 +46,17 @@ class EmbeddingClient:
             if isinstance(data, list) and len(data) > 0 and isinstance(data[0], float):
                 return [data]
             raise ValueError("Unexpected HF response format")
+
+    async def _embed_jina(self, texts: list[str]) -> list[list[float]]:
+        import httpx
+        url = "https://api.jina.ai/v1/embeddings"
+        headers = {"Authorization": f"Bearer {settings.jina_api_key}"}
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.post(
+                url,
+                headers=headers,
+                json={"input": texts, "model": settings.jina_embedding_model},
+            )
+            resp.raise_for_status()
+            data = resp.json()
+            return [d["embedding"] for d in data["data"]]
