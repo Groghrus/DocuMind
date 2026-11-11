@@ -68,6 +68,7 @@ async def ask_question(question: str, limit: int = 5) -> tuple[str, list[dict]]:
     client = LLMClient()
     system = (
         "You are a helpful assistant. Answer the question based only on the provided context. "
+        "Respond in the same language as the user's question and the provided context. "
         "If the answer is not in the context, say so. Cite sources in brackets."
     )
     user = f"Context:\n{context}\n\nQuestion: {question}"
