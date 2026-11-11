@@ -1,5 +1,6 @@
 import asyncio
 import uuid
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,6 +47,10 @@ async def process_document(document_id: uuid.UUID) -> None:
             doc.status = DocumentStatus.extracting
             await db.commit()
             text = await asyncio.to_thread(extract_text, doc.storage_path)
+            try:
+                Path(doc.storage_path).unlink(missing_ok=True)
+            except OSError:
+                pass
             doc.extracted_text = text
 
             doc.status = DocumentStatus.classifying

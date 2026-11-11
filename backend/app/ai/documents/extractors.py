@@ -1,4 +1,5 @@
 import os
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -65,7 +66,11 @@ def extract_text(path: str) -> str:
 
 
 def save_upload(content: bytes, filename: str) -> str:
-    upload_dir = Path(settings.upload_dir)
+    if os.environ.get("VERCEL") == "1":
+        # Vercel has a read-only filesystem except for /tmp
+        upload_dir = Path(tempfile.gettempdir()) / "documind_uploads"
+    else:
+        upload_dir = Path(settings.upload_dir)
     upload_dir.mkdir(parents=True, exist_ok=True)
     unique = f"{uuid.uuid4().hex}_{filename}"
     path = upload_dir / unique
