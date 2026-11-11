@@ -1,4 +1,5 @@
 import uuid
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from sqlalchemy import select
@@ -37,6 +38,10 @@ async def upload_knowledge_document(
         raise HTTPException(status_code=400, detail=str(exc))
     path = save_upload(content, file.filename or "unnamed")
     text = extract_text(path)
+    try:
+        Path(path).unlink(missing_ok=True)
+    except OSError:
+        pass
     doc_title = title or file.filename or "Untitled"
     doc = await knowledge_service.index_document(db, doc_title, text, source=file.filename)
     return doc
