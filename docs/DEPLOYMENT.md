@@ -170,12 +170,6 @@ services:
       - N8N_PROTOCOL=https
       - WEBHOOK_URL=https://n8n.yourdomain.com
       - GENERIC_TIMEZONE=Europe/Moscow
-      - DB_TYPE=postgresdb
-      - DB_POSTGRESDB_HOST=your-neon-host
-      - DB_POSTGRESDB_PORT=5432
-      - DB_POSTGRESDB_DATABASE=n8n
-      - DB_POSTGRESDB_USER=your-user
-      - DB_POSTGRESDB_PASSWORD=your-pass
     volumes:
       - n8n_data:/home/node/.n8n
 

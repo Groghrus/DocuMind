@@ -95,17 +95,21 @@ curl -X POST http://localhost:8000/api/webhooks/dify/test \
 
 ### 2.1 Установка и запуск
 
-n8n работает на локальном PostgreSQL (БД `n8n`).
+n8n работает на встроенной SQLite (данные в `~/.n8n`).
 
 ```powershell
-# Через npm-скрипт (рекомендуется)
-npm run n8n
+# Через Docker (рекомендуется)
+docker run -it --rm -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n:latest
+
+# Или через npx (нужно установить sqlite3: npm install -g sqlite3)
+npx n8n start
 ```
 
 Web UI: http://localhost:5678
-Аккаунт: `admin@local.test` / `Admin123`
 
-> **Важно:** n8n требует PostgreSQL. В `package.json` скрипт `n8n` уже настроен с переменными `DB_TYPE=postgresdb`, `DB_POSTGRESDB_*`.
+> При первом запуске n8n предложит создать аккаунт. Старый аккаунт `admin@local.test / Admin123` не сохранён — создайте новый.
+
+> **Важно:** n8n использует встроенную SQLite по умолчанию. Данные хранятся в `~/.n8n` (Windows: `C:\Users\<user>\.n8n`).
 
 ### 2.2 Настройка workflow «Документ готов → Уведомление»
 

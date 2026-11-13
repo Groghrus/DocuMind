@@ -55,28 +55,11 @@ services:
     depends_on:
       - backend
 
-  n8n:
-    image: n8nio/n8n:latest
-    environment:
-      N8N_BASIC_AUTH_ACTIVE: "true"
-      N8N_BASIC_AUTH_USER: ${N8N_USER:-admin}
-      N8N_BASIC_AUTH_PASSWORD: ${N8N_PASSWORD:-admin}
-      WEBHOOK_URL: http://localhost:${N8N_PORT:-5678}/
-    volumes:
-      - n8n_data:/home/node/.n8n
-    ports:
-      - "${N8N_PORT:-5678}:5678"
-
-  # dify: опционально, раскомментировать при необходимости
-  # dify:
-  #   image: langgenius/dify-api:latest
-  #   ...
-
 volumes:
   pgdata:
   qdrant_data:
-  n8n_data:
   uploads:
+  # n8n_data:
   # dify_data:
 
 networks:
