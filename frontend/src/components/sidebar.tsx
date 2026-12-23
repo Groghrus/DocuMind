@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -13,6 +13,7 @@ import {
   CheckSquareIcon,
   ChartBarIcon,
   GearIcon,
+  ListIcon,
 } from '@phosphor-icons/react/ssr';
 import { LogoutButton } from './logout-button';
 import { useUser } from '@/hooks/use-user';
@@ -35,6 +36,7 @@ export function Sidebar() {
   const t = useTranslations('nav');
   const pathname = usePathname();
   const { isAdmin } = useUser();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   // Proactive token refresh on mount
   useEffect(() => {
@@ -55,7 +57,26 @@ export function Sidebar() {
   }, []);
 
   return (
-    <aside className="w-64 h-screen bg-sidebar flex flex-col text-sidebar-foreground shrink-0">
+    <>
+      <button
+        onClick={() => setMobileOpen(true)}
+        className="md:hidden fixed top-5 left-4 z-50 h-9 w-9 flex items-center justify-center rounded-pill bg-card text-foreground shadow-graf"
+        aria-label="Open menu"
+      >
+        <ListIcon size={20} />
+      </button>
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/40"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+      <aside
+        className={cn(
+          'w-64 h-screen bg-sidebar flex-col text-sidebar-foreground shrink-0 md:static md:flex',
+          mobileOpen ? 'fixed inset-y-0 left-0 z-50 flex' : 'hidden'
+        )}
+      >
       <div className="h-20 flex items-center px-6">
         <div className="flex items-center gap-2.5">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-foreground shrink-0">
@@ -72,6 +93,7 @@ export function Sidebar() {
             <Link
               key={href}
               href={href}
+              onClick={() => setMobileOpen(false)}
               className={cn(
                 'flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors',
                 isActive
@@ -93,6 +115,7 @@ export function Sidebar() {
       <div className="p-4">
         <LogoutButton />
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

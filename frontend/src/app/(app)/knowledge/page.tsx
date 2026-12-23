@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
+import { useToast } from '@/components/ui/toast';
 import { LoadingState } from '@/components/ui/loading-state';
 import { SearchTabs } from '@/components/features/knowledge/search-tabs';
 import { ResultsList } from '@/components/features/knowledge/results-list';
@@ -14,6 +15,7 @@ import { UploadSimpleIcon, XIcon } from '@phosphor-icons/react/ssr';
 export default function KnowledgePage() {
   const t = useTranslations('knowledge');
   const tc = useTranslations('common');
+  const { toast } = useToast();
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<'search' | 'ask'>('search');
   const [loading, setLoading] = useState(false);
@@ -22,7 +24,6 @@ export default function KnowledgePage() {
   const [error, setError] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [uploadSuccess, setUploadSuccess] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleSearch = async () => {
@@ -61,14 +62,14 @@ export default function KnowledgePage() {
     if (!file) return;
     setUploading(true);
     setError('');
-    setUploadSuccess('');
     try {
       await knowledgeApi.upload(file);
-      setUploadSuccess(t('uploadSuccess'));
+      toast(t('uploadSuccess'), 'success');
       // Reset file input
       if (fileInputRef.current) fileInputRef.current.value = '';
     } catch {
       setError(t('uploadError'));
+      toast(t('uploadError'), 'error');
     } finally {
       setUploading(false);
     }
@@ -78,7 +79,7 @@ export default function KnowledgePage() {
     <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-8 flex-1 overflow-y-auto">
+        <div className="p-4 md:p-8 flex-1 overflow-y-auto">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1]">{t('title')}</h1>
             <div>
@@ -132,7 +133,6 @@ export default function KnowledgePage() {
           </div>
 
           {error && <Alert variant="destructive" className="mb-4">{error}</Alert>}
-          {uploadSuccess && <Alert variant="success" className="mb-4">{uploadSuccess}</Alert>}
 
           {loading ? (
             <LoadingState>{tc('loading')}</LoadingState>

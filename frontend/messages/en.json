@@ -39,7 +39,13 @@
     "registerButton": "Register",
     "noAccount": "No account?",
     "hasAccount": "Already have an account?",
-    "invalidCredentials": "Invalid email or password"
+    "invalidCredentials": "Invalid email or password",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required",
+    "invalidEmail": "Invalid email",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "registerSuccess": "Account created, signing in...",
+    "sessionExpired": "Session expired, please log in again"
   },
   "documents": {
     "title": "Documents",
@@ -61,7 +67,20 @@
     "uploadSuccess": "Document uploaded",
     "uploadError": "Upload error",
     "supportedFormats": "Supported formats: PDF, DOCX, XLSX, TXT",
-    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone."
+    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone.",
+    "details": "Document details",
+    "viewDetails": "Details",
+    "extractedFields": "Extracted fields",
+    "extractedText": "Extracted text",
+    "noFields": "No fields extracted",
+    "noText": "No text extracted",
+    "errorDetails": "Processing error",
+    "searchPlaceholder": "Search by filename...",
+    "filterStatus": "Status",
+    "allStatuses": "All statuses",
+    "sortNewest": "Newest first",
+    "sortName": "By name",
+    "createdAt": "Uploaded"
   },
   "chat": {
     "newSession": "New session",
@@ -71,7 +90,13 @@
     "thinking": "Thinking...",
     "title": "Chat",
     "untitledSession": "New session",
-    "startConversation": "Start a conversation"
+    "startConversation": "Start a conversation",
+    "toolResult": "Tool result",
+    "streamError": "Failed to get a response",
+    "renameSession": "Rename session",
+    "sessionTitlePlaceholder": "Session title",
+    "renameSuccess": "Session renamed",
+    "loadingMessages": "Loading messages..."
   },
   "tasks": {
     "title": "Tasks",
@@ -90,7 +115,9 @@
     "taskCreated": "Task created",
     "taskDeleted": "Task deleted",
     "noTasks": "No tasks",
-    "createFirstTask": "Create your first task by clicking the button above"
+    "createFirstTask": "Create your first task by clicking the button above",
+    "titleRequired": "Task title is required",
+    "undoDeleted": "Task deleted"
   },
   "metrics": {
     "title": "Metrics",
@@ -129,6 +156,26 @@
     "role": "Role",
     "admin": "Admin",
     "user": "User",
-    "guest": "Guest"
+    "guest": "Guest",
+    "systemStatus": "System status",
+    "backend": "Backend",
+    "version": "Version"
+  },
+  "ui": {
+    "retry": "Retry",
+    "close": "Close",
+    "undo": "Undo",
+    "details": "Details",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "all": "All",
+    "sort": "Sort",
+    "online": "Online",
+    "offline": "Unavailable",
+    "check": "Check",
+    "errorTitle": "Something went wrong",
+    "errorDetails": "Error details",
+    "validationError": "Please check the form",
+    "noResultsFilter": "No results match your filters"
   }
 }

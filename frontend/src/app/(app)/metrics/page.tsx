@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { PageHeader } from '@/components/page-header';
-import { LoadingState } from '@/components/ui/loading-state';
+import { SkeletonCards } from '@/components/ui/skeleton';
 import { Alert } from '@/components/ui/alert';
 import { StatCard, BreakdownCard, NoAccess } from '@/components/features/metrics/metric-cards';
 import { useUser } from '@/hooks/use-user';
@@ -73,13 +73,13 @@ export default function MetricsPage() {
     <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-8 flex-1 overflow-y-auto">
+        <div className="p-4 md:p-8 flex-1 overflow-y-auto">
           <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1] mb-8">{t('title')}</h1>
 
           {!isAdmin ? (
             <NoAccess />
           ) : loading ? (
-            <LoadingState>{tc('loading')}</LoadingState>
+            <SkeletonCards count={6} />
           ) : error ? (
             <Alert variant="destructive">{error}</Alert>
           ) : (

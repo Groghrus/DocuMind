@@ -39,7 +39,7 @@ export default function DashboardPage() {
     <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('nav.dashboard')} />
-        <div className="p-8 flex-1 overflow-y-auto">
+        <div className="p-4 md:p-8 flex-1 overflow-y-auto">
           <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1] mb-8">{t('nav.dashboard')}</h1>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {stats.map(({ label, value, icon: Icon }) => (

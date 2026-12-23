@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { LoadingState } from '@/components/ui/loading-state';
+import { SkeletonMessages } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Scrollable } from '@/components/ui/scrollable';
 import { SpinnerIcon, ChatCircleIcon } from '@phosphor-icons/react/ssr';
@@ -16,7 +16,6 @@ interface ChatMessageListProps {
 
 export function ChatMessageList({ messages, loading, streaming, streamText }: ChatMessageListProps) {
   const t = useTranslations('chat');
-  const tc = useTranslations('common');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,15 +23,17 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
   }, [messages, streamText]);
 
   if (loading) {
-    return <LoadingState>{tc('loading')}</LoadingState>;
+    return <SkeletonMessages label={t('loadingMessages')} />;
   }
 
   if (messages.length === 0 && !streaming) {
     return (
-      <EmptyState
-        icon={<ChatCircleIcon size={48} />}
-        title={t('startConversation')}
-      />
+      <div className="flex-1 flex items-center justify-center">
+        <EmptyState
+          icon={<ChatCircleIcon size={48} />}
+          title={t('startConversation')}
+        />
+      </div>
     );
   }
 

@@ -39,7 +39,13 @@
     "registerButton": "Зарегистрироваться",
     "noAccount": "Нет аккаунта?",
     "hasAccount": "Уже есть аккаунт?",
-    "invalidCredentials": "Неверный email или пароль"
+    "invalidCredentials": "Неверный email или пароль",
+    "emailRequired": "Введите email",
+    "passwordRequired": "Введите пароль",
+    "invalidEmail": "Некорректный email",
+    "passwordTooShort": "Пароль должен быть не короче 6 символов",
+    "registerSuccess": "Аккаунт создан, выполняется вход...",
+    "sessionExpired": "Сессия истекла, войдите снова"
   },
   "documents": {
     "title": "Документы",
@@ -61,7 +67,20 @@
     "uploadSuccess": "Документ загружен",
     "uploadError": "Ошибка загрузки",
     "supportedFormats": "Поддерживаемые форматы: PDF, DOCX, XLSX, TXT",
-    "deleteConfirmText": "Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить."
+    "deleteConfirmText": "Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить.",
+    "details": "Детали документа",
+    "viewDetails": "Подробнее",
+    "extractedFields": "Извлечённые поля",
+    "extractedText": "Извлечённый текст",
+    "noFields": "Поля не извлечены",
+    "noText": "Текст не извлечён",
+    "errorDetails": "Ошибка обработки",
+    "searchPlaceholder": "Поиск по имени файла...",
+    "filterStatus": "Статус",
+    "allStatuses": "Все статусы",
+    "sortNewest": "Сначала новые",
+    "sortName": "По имени",
+    "createdAt": "Загружен"
   },
   "chat": {
     "newSession": "Новая сессия",
@@ -71,7 +90,13 @@
     "thinking": "Думаю...",
     "title": "Чат",
     "untitledSession": "Новая сессия",
-    "startConversation": "Начните диалог"
+    "startConversation": "Начните диалог",
+    "toolResult": "Результат инструмента",
+    "streamError": "Не удалось получить ответ",
+    "renameSession": "Переименовать сессию",
+    "sessionTitlePlaceholder": "Название сессии",
+    "renameSuccess": "Сессия переименована",
+    "loadingMessages": "Загрузка сообщений..."
   },
   "tasks": {
     "title": "Задачи",
@@ -90,7 +115,9 @@
     "taskCreated": "Задача создана",
     "taskDeleted": "Задача удалена",
     "noTasks": "Нет задач",
-    "createFirstTask": "Создайте первую задачу, нажав кнопку выше"
+    "createFirstTask": "Создайте первую задачу, нажав кнопку выше",
+    "titleRequired": "Введите название задачи",
+    "undoDeleted": "Задача удалена"
   },
   "metrics": {
     "title": "Метрики",
@@ -129,6 +156,26 @@
     "role": "Роль",
     "admin": "Администратор",
     "user": "Пользователь",
-    "guest": "Гость"
+    "guest": "Гость",
+    "systemStatus": "Состояние системы",
+    "backend": "Backend",
+    "version": "Версия"
+  },
+  "ui": {
+    "retry": "Повторить",
+    "close": "Закрыть",
+    "undo": "Отменить",
+    "details": "Подробнее",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль",
+    "all": "Все",
+    "sort": "Сортировка",
+    "online": "Доступен",
+    "offline": "Недоступен",
+    "check": "Проверить",
+    "errorTitle": "Что-то пошло не так",
+    "errorDetails": "Детали ошибки",
+    "validationError": "Проверьте заполнение формы",
+    "noResultsFilter": "Ничего не найдено по заданным фильтрам"
   }
 }

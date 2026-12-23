@@ -19,6 +19,8 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         ref={ref}
+        role={variant === 'destructive' ? 'alert' : 'status'}
+        aria-live={variant === 'destructive' ? 'assertive' : 'polite'}
         className={cn(
           'relative w-full rounded-panel p-3.5 text-sm flex items-start gap-2.5',
           {

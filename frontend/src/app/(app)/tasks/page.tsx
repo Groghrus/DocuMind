@@ -7,7 +7,8 @@ import { Modal } from '@/components/modal';
 import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
-import { LoadingState } from '@/components/ui/loading-state';
+import { useToast } from '@/components/ui/toast';
+import { SkeletonCards } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { TaskBoard } from '@/components/features/tasks/task-board';
 import { TaskForm, TaskFormData } from '@/components/features/tasks/task-form';
@@ -17,10 +18,11 @@ import { PlusIcon, KanbanIcon } from '@phosphor-icons/react/ssr';
 export default function TasksPage() {
   const t = useTranslations('tasks');
   const tc = useTranslations('common');
+  const tu = useTranslations('ui');
+  const { toast } = useToast();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -72,13 +74,13 @@ export default function TasksPage() {
           description: form.description || undefined,
           status: form.status,
         });
-        setSuccess(t('taskUpdated'));
+        toast(t('taskUpdated'), 'success');
       } else {
         await tasksApi.create({
           title: form.title,
           description: form.description || undefined,
         });
-        setSuccess(t('taskCreated'));
+        toast(t('taskCreated'), 'success');
       }
       setModalOpen(false);
       await fetchTasks();
@@ -91,14 +93,30 @@ export default function TasksPage() {
 
   const handleDelete = async () => {
     if (!deleteId) return;
+    const removed = tasks.find((task) => task.id === deleteId);
     setDeleting(true);
     try {
       await tasksApi.delete(deleteId);
-      setSuccess(t('taskDeleted'));
       setDeleteId(null);
       await fetchTasks();
+      toast(t('undoDeleted'), 'info', {
+        label: tu('undo'),
+        onClick: async () => {
+          if (!removed) return;
+          try {
+            await tasksApi.create({
+              title: removed.title,
+              description: removed.description || undefined,
+            });
+            await fetchTasks();
+          } catch {
+            toast(tc('error'), 'error');
+          }
+        },
+      });
     } catch {
       setError(tc('error'));
+      toast(tc('error'), 'error');
     } finally {
       setDeleting(false);
     }
@@ -117,7 +135,7 @@ export default function TasksPage() {
     <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-8 flex-1 overflow-y-auto">
+        <div className="p-4 md:p-8 flex-1 overflow-y-auto">
           <div className="flex items-center justify-between mb-8">
             <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1]">{t('title')}</h1>
             <Button onClick={openCreate}>
@@ -127,10 +145,9 @@ export default function TasksPage() {
           </div>
 
           {error && <Alert variant="destructive" className="mb-4">{error}</Alert>}
-          {success && <Alert variant="success" className="mb-4">{success}</Alert>}
 
           {loading ? (
-            <LoadingState>{tc('loading')}</LoadingState>
+            <SkeletonCards count={3} />
           ) : tasks.length === 0 ? (
             <EmptyState
               icon={<KanbanIcon size={48} />}

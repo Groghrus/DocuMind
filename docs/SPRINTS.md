@@ -73,10 +73,8 @@
 - [x] Dify_service (заглушка через USE_DIFY флаг)
 - [x] Dify: приложение (Knowledge Retrieval + Chatbot) + база знаний (HQ-Гибрид) настроены
 - [x] Интеграция DocuMind ↔ Dify (webhook/test) 
-- [x] n8n: workflow «документ готов → уведомление» (настройка в UI) 
-  - Локальный аккаунт: admin@local.test / Admin123
-  - Webhook URL: http://localhost:5678/webhook/document-ready
-- [x] Эндпоинт /api/admin/metrics 
+- [x] n8n: workflow «документ готов → уведомление» (настройка в UI)
+- [x] Эндпоинт /api/admin/metrics
 
 ---
 
@@ -84,8 +82,8 @@
 
 - [x] Next.js: login, dashboard layout
 - [x] i18n RU/EN (cookie-based)
-- [x] Темы: светлая/тёмная Ash (custom ThemeProvider)
-- [x] Иконки Phosphor, цветные иконки в sidebar
+- [x] Темы: светлая Grafbase / тёмная графитовая (custom ThemeProvider)
+- [x] Иконки Phosphor, монохромные иконки в sidebar
 - [x] Sidebar + header
 - [ ] Регистрация
 - [x] Страница Documents: загрузка файлов (drag&drop), прогресс, статус 
@@ -109,6 +107,45 @@
 - [x] Страницы ошибок (error.tsx, not-found.tsx) ✅
 - [ ] Документация: README с демо, скриншоты/видео
 - [ ] CI (GitHub Actions: lint + tests)
+
+---
+
+## Спринт 7 — Деплой на Vercel и production-инфраструктура ✅
+
+- [x] `vercel.json`: multi-service (frontend `/`, backend `/api`)
+- [x] Neon PostgreSQL + миграции Alembic, Qdrant Cloud как vector DB
+- [x] LLM: Groq `openai/gpt-oss-20b` (OpenAI-compatible API)
+- [x] Embeddings: Jina AI (`jina-embeddings-v3`, 1024 dim) вместо HF/Groq
+- [x] Пересоздание Qdrant-коллекции под новую размерность векторов
+- [x] Адаптация backend под serverless: `sqlalchemy[asyncio]` (greenlet), lazy-import `chromadb`, `/tmp` для загрузок на Vercel (`./uploads` локально)
+- [x] CORS и `NEXT_PUBLIC_API_URL` без двойного `/api`
+- [x] Production-проверка: логин, документы, `/knowledge` (search/ask), чат со стримингом
+
+---
+
+## Спринт 8 — n8n на VPS и Telegram-уведомления ✅
+
+- [x] n8n развёрнут на шведском VPS через Docker Compose (SQLite, `IP:5678`, без домена)
+- [x] Решены вопросы прав `/opt/n8n/.n8n` и `N8N_SECURE_COOKIE=false` для HTTP-доступа
+- [x] Workflow «документ готов → Telegram» (webhook `document-ready`, активен)
+- [x] Интеграция на Vercel: `USE_N8N=true`, `N8N_WEBHOOK_URL=http://<VPS_IP>:5678/webhook`
+- [x] Уведомления в Telegram проверены на реальной загрузке документа
+- [x] n8n/Dify вынесены из запуска проекта (убран `n8n` npm-скрипт, сервисы из docker-compose), код интеграции во флагах USE_N8N/USE_DIFY сохранён
+- [x] Документация обновлена: `INTEGRATIONS.md`, `DEPLOYMENT.md`
+
+---
+
+## Спринт 9 — Дизайн-система Grafbase и производительность dev ✅
+
+- [x] Сравнение трёх дизайн-систем (Ventriloc / Glassnode / Grafbase) на HTML-превью, выбран Grafbase
+- [x] Токены Grafbase: светлая тема (`#eaeaea` + `#ffffff`) и мягкая графитовая тёмная, разделение блоков поверхностями без бордеров
+- [x] Шрифт Inter (`next/font/google`, latin + cyrillic), радиусы 6/12/20/40px, тень только на primary CTA и preview-панелях
+- [x] Градиентный announcement-бар только на странице логина
+- [x] Общий `(app)/layout.tsx` с `PageShell` — сайдбар не перемонтируется при переходах
+- [x] Удалён no-op `middleware.ts`; `optimizePackageImports` для `@phosphor-icons/react/ssr` (~9900 → ~1000 модулей)
+- [x] Dev-режим переключён на Turbopack (`dev:frontend:webpack` как запасной вариант)
+- [x] Backend: CORS-заголовки на 500-х ответах (`exception_handler`), `CORS_ORIGINS` по умолчанию с `localhost:3002`
+- [x] Проверки: TypeScript, 33 Jest-теста, `next build`, все страницы в dev — 200
 
 ---
 

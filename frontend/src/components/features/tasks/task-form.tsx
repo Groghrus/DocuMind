@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -22,6 +23,7 @@ interface TaskFormProps {
 export function TaskForm({ data, onChange, onSave, onCancel, saving, isEditing }: TaskFormProps) {
   const t = useTranslations('tasks');
   const tc = useTranslations('common');
+  const [touched, setTouched] = useState(false);
 
   const update = (patch: Partial<TaskFormData>) => {
     onChange({ ...data, ...patch });
@@ -35,8 +37,13 @@ export function TaskForm({ data, onChange, onSave, onCancel, saving, isEditing }
           type="text"
           value={data.title}
           onChange={(e) => update({ title: e.target.value })}
+          onBlur={() => setTouched(true)}
           placeholder={t('taskTitlePlaceholder')}
+          aria-invalid={touched && !data.title.trim()}
         />
+        {touched && !data.title.trim() && (
+          <p className="text-xs text-destructive mt-1">{t('titleRequired')}</p>
+        )}
       </div>
       <div>
         <label className="block text-sm font-medium mb-1">{t('taskDescription')}</label>

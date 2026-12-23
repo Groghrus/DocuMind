@@ -81,6 +81,7 @@ api.interceptors.response.use(
       const refreshToken = getRefreshToken();
       if (!refreshToken) {
         clearTokens();
+        sessionStorage.setItem('session_expired', '1');
         window.location.href = '/login';
         return Promise.reject(error);
       }
@@ -96,6 +97,7 @@ api.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
         clearTokens();
+        sessionStorage.setItem('session_expired', '1');
         window.location.href = '/login';
         return Promise.reject(refreshError);
       } finally {
@@ -116,6 +118,9 @@ export interface Document {
   doc_type: string | null;
   error: string | null;
   created_at: string;
+  updated_at?: string;
+  extracted_text?: string | null;
+  fields?: Record<string, unknown> | null;
 }
 
 export const documentsApi = {
@@ -182,6 +187,8 @@ export interface ChatMessage {
 export const chatApi = {
   createSession: () => api.post<ChatSession>('/api/chat/sessions'),
   listSessions: () => api.get<ChatSession[]>('/api/chat/sessions'),
+  renameSession: (sessionId: string, title: string) =>
+    api.patch<ChatSession>(`/api/chat/sessions/${sessionId}`, { title }),
   getMessages: (sessionId: string) => api.get<ChatMessage[]>(`/api/chat/sessions/${sessionId}/messages`),
   sendMessage: (sessionId: string, content: string) => `${API_URL}/api/chat/sessions/${sessionId}/messages`,
   deleteSession: (sessionId: string) => api.delete(`/api/chat/sessions/${sessionId}`),

@@ -4,6 +4,7 @@ import { MoonStarsIcon, SunIcon } from '@phosphor-icons/react/ssr';
 import { useTheme } from '@/components/theme-provider';
 import { useTranslations } from 'next-intl';
 import { useMounted } from '@/hooks/use-mounted';
+import { Tooltip } from '@/components/ui/tooltip';
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -13,6 +14,7 @@ export function ThemeToggle() {
   const isLight = resolvedTheme === 'light';
 
   return (
+    <Tooltip label={t('toggleTheme')} side="bottom">
     <button
       onClick={() => setTheme(isLight ? 'dark' : 'light')}
       className="h-9 w-9 flex items-center justify-center rounded-pill bg-card hover:bg-accent transition-colors"
@@ -29,5 +31,6 @@ export function ThemeToggle() {
         <span className="block h-5 w-5" />
       )}
     </button>
+    </Tooltip>
   );
 }

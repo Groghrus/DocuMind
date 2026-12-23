@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import { Tooltip } from '@/components/ui/tooltip';
 import {
   TrashIcon,
   PencilSimpleIcon,
@@ -29,6 +30,8 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, columns, onEdit, onDelete, onStatusChange }: TaskCardProps) {
+  const tc = useTranslations('common');
+  const tt = useTranslations('tasks');
   return (
     <div className="bg-card rounded-panel p-4 group">
       <div className="flex items-start justify-between">
@@ -40,21 +43,25 @@ export function TaskCard({ task, columns, onEdit, onDelete, onStatusChange }: Ta
             </p>
           )}
         </div>
-        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity ml-2">
-          <button
-            onClick={() => onEdit(task)}
-            className="p-1 rounded hover:bg-accent"
-            aria-label="Edit"
-          >
-            <PencilSimpleIcon size={14} />
-          </button>
-          <button
-            onClick={() => onDelete(task.id)}
-            className="p-1 rounded hover:bg-destructive/10 text-destructive"
-            aria-label="Delete"
-          >
-            <TrashIcon size={14} />
-          </button>
+        <div className="flex items-center gap-1 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity ml-2">
+          <Tooltip label={tt('editTask')} side="bottom">
+            <button
+              onClick={() => onEdit(task)}
+              className="p-1 rounded hover:bg-accent"
+              aria-label={tt('editTask')}
+            >
+              <PencilSimpleIcon size={14} />
+            </button>
+          </Tooltip>
+          <Tooltip label={tc('delete')} side="bottom">
+            <button
+              onClick={() => onDelete(task.id)}
+              className="p-1 rounded hover:bg-destructive/10 text-destructive"
+              aria-label={tc('delete')}
+            >
+              <TrashIcon size={14} />
+            </button>
+          </Tooltip>
         </div>
       </div>
       <div className="flex items-center gap-1 mt-2">
