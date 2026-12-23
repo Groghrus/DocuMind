@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #1b1b1b; }
+    .cube {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ffffff; }
+      .cube { stroke: #1b1b1b; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="64" height="64" rx="14" />
+  <g class="cube" transform="translate(12 12) scale(1.65)">
+    <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" />
+    <path d="M12 22V12M12 12L21 7M12 12L3 7" />
+  </g>
+</svg>
