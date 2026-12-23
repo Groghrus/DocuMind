@@ -2,26 +2,19 @@ import { render, screen } from '@testing-library/react';
 import { Sidebar } from '@/components/sidebar';
 
 describe('Sidebar', () => {
-  it('renders navigation for admin', () => {
-    const token =
-      'header.' +
-      btoa(JSON.stringify({ sub: 'admin@example.com', role: 'admin', exp: 9999999999 })) +
-      '.signature';
-    window.localStorage.setItem('token', token);
+  it('renders main navigation items', () => {
+    window.localStorage.setItem('token', '');
     render(<Sidebar />);
     expect(screen.getByText('nav.dashboard')).toBeInTheDocument();
-    expect(screen.getByText('nav.metrics')).toBeInTheDocument();
+    expect(screen.getByText('nav.documents')).toBeInTheDocument();
+    expect(screen.getByText('nav.knowledge')).toBeInTheDocument();
+    expect(screen.getByText('nav.chat')).toBeInTheDocument();
+    expect(screen.getByText('nav.tasks')).toBeInTheDocument();
+    expect(screen.getByText('nav.settings')).toBeInTheDocument();
   });
 
-  it('hides metrics for non-admin', () => {
-    const token =
-      'header.' +
-      btoa(JSON.stringify({ sub: 'user@example.com', role: 'user', exp: 9999999999 })) +
-      '.signature';
-    window.localStorage.setItem('token', token);
+  it('does not show metrics navigation', () => {
     render(<Sidebar />);
-    expect(screen.getByText('nav.dashboard')).toBeInTheDocument();
-    const metricsLink = screen.getByText('nav.metrics').closest('a');
-    expect(metricsLink).toHaveClass('hidden');
+    expect(screen.queryByText('nav.metrics')).not.toBeInTheDocument();
   });
 });

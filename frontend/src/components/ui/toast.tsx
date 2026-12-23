@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import { CheckCircleIcon, WarningCircleIcon, InfoIcon, XIcon } from '@phosphor-icons/react/ssr';
+import { useTranslations } from 'next-intl';
 
 type ToastVariant = 'success' | 'error' | 'info';
 
@@ -36,6 +37,7 @@ const accents: Record<ToastVariant, string> = {
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const t = useTranslations('common');
   const [items, setItems] = useState<ToastItem[]>([]);
 
   const dismiss = useCallback((id: number) => {
@@ -84,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 onClick={() => dismiss(item.id)}
                 className="text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Dismiss"
+                aria-label={t('dismiss')}
               >
                 <XIcon size={16} />
               </button>

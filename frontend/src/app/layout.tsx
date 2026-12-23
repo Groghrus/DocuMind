@@ -12,18 +12,24 @@ const inter = Inter({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: "DocuMind",
-  description: "AI-платформа обработки документов",
-  icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.png', type: 'image/png', sizes: '256x256' },
-      { url: '/favicon.ico', sizes: 'any' },
-    ],
-    shortcut: '/favicon.svg',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  return {
+    title: 'DocuMind',
+    description:
+      locale === 'ru'
+        ? 'AI-платформа обработки документов'
+        : 'AI document processing platform',
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.png', type: 'image/png', sizes: '256x256' },
+        { url: '/favicon.ico', sizes: 'any' },
+      ],
+      shortcut: '/favicon.svg',
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

@@ -85,7 +85,7 @@ export default function DashboardPage() {
             <CardContent className="p-7">
               <h3 className="text-xl font-semibold tracking-[-0.025em] mb-3">{t('common.tagline')}</h3>
               <p className="text-muted-foreground leading-relaxed">
-                AI-платформа обработки документов. Загрузите документы, задавайте вопросы, управляйте задачами.
+                {t('dashboard.systemDescription')}
               </p>
             </CardContent>
           </Card>

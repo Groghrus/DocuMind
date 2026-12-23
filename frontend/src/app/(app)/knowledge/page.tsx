@@ -117,7 +117,7 @@ export default function KnowledgePage() {
                 <button
                   onClick={handleClear}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  aria-label="Clear"
+                  aria-label={tc('clear')}
                 >
                   <XIcon size={16} />
                 </button>
