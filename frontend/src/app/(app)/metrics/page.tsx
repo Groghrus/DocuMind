@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { PageShell } from '@/components/page-shell';
 import { PageHeader } from '@/components/page-header';
 import { LoadingState } from '@/components/ui/loading-state';
 import { Alert } from '@/components/ui/alert';
@@ -71,7 +70,7 @@ export default function MetricsPage() {
     : [];
 
   return (
-    <PageShell>
+    <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
         <div className="p-8 flex-1 overflow-y-auto">
@@ -107,6 +106,6 @@ export default function MetricsPage() {
           )}
         </div>
       </main>
-    </PageShell>
+    </>
   );
 }

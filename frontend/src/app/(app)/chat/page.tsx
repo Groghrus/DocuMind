@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { PageShell } from '@/components/page-shell';
 import { PageHeader } from '@/components/page-header';
 import { ChatSidebar } from '@/components/features/chat/chat-sidebar';
 import { ChatMessageList } from '@/components/features/chat/chat-message-list';
@@ -143,7 +142,7 @@ export default function ChatPage() {
   };
 
   return (
-    <PageShell>
+    <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
         {error && (
@@ -188,6 +187,6 @@ export default function ChatPage() {
           </div>
         </div>
       </main>
-    </PageShell>
+    </>
   );
 }

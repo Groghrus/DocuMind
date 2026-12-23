@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { PageShell } from '@/components/page-shell';
 import { PageHeader } from '@/components/page-header';
 import { Card, CardContent } from '@/components/ui/card';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -31,7 +30,7 @@ export default function SettingsPage() {
   const roleLabel = role === 'admin' ? t('admin') : role === 'user' ? t('user') : t('guest');
 
   return (
-    <PageShell>
+    <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
         <div className="p-8 w-full max-w-2xl flex-1 overflow-y-auto">
@@ -77,6 +76,6 @@ export default function SettingsPage() {
           </Card>
         </div>
       </main>
-    </PageShell>
+    </>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { PageShell } from '@/components/page-shell';
 import { PageHeader } from '@/components/page-header';
 import { Modal } from '@/components/modal';
 import { ConfirmDialog } from '@/components/confirm-dialog';
@@ -115,7 +114,7 @@ export default function TasksPage() {
   };
 
   return (
-    <PageShell>
+    <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
         <div className="p-8 flex-1 overflow-y-auto">
@@ -175,6 +174,6 @@ export default function TasksPage() {
         loading={deleting}
         variant="destructive"
       />
-    </PageShell>
+    </>
   );
 }

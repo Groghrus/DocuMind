@@ -1,8 +1,13 @@
-from fastapi import FastAPI
+import logging
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.routers import admin, auth, chat, documents, knowledge, tasks, webhooks
 from app.core.config import settings
+
+logger = logging.getLogger("documind")
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
 
@@ -13,6 +18,23 @@ app.add_middleware(
     allow_headers=["*"],
     allow_methods=["*"],
 )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    """ServerErrorMiddleware sits above CORS middleware, so 500 responses
+    would otherwise lack Access-Control-Allow-Origin and surface as CORS errors
+    in the browser. Add the headers manually for allowed origins.
+    """
+    logger.exception("Unhandled exception on %s %s", request.method, request.url.path)
+    response = JSONResponse(status_code=500, content={"detail": "Internal Server Error"})
+    origin = request.headers.get("origin")
+    if origin and origin in settings.cors_origins_list:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Vary"] = "Origin"
+    return response
+
 
 app.include_router(auth.router)
 app.include_router(admin.router)
