@@ -21,8 +21,8 @@ export default function Error({
   return (
     <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
       <div className="text-center max-w-md px-6">
-        <WarningCircleIcon size={64} className="mx-auto mb-4 text-destructive" weight="duotone" />
-        <h1 className="text-2xl font-bold mb-2">Что-то пошло не так</h1>
+        <WarningCircleIcon size={64} className="mx-auto mb-4 text-destructive" weight="regular" />
+        <h1 className="text-[32px] font-medium tracking-[-0.8px] mb-3">Что-то пошло не так</h1>
         <p className="text-muted-foreground mb-6">
           {error.message || 'Произошла непредвиденная ошибка. Попробуйте обновить страницу.'}
         </p>

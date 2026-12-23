@@ -19,12 +19,14 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
     return (
       <div
         ref={ref}
+        role={variant === 'destructive' ? 'alert' : 'status'}
+        aria-live={variant === 'destructive' ? 'assertive' : 'polite'}
         className={cn(
-          'relative w-full rounded-lg border p-3 text-sm flex items-start gap-2',
+          'relative w-full rounded-panel p-3.5 text-sm flex items-start gap-2.5',
           {
-            'bg-background text-foreground border-border': variant === 'default',
-            'bg-destructive/10 text-destructive border-destructive/20': variant === 'destructive',
-            'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20': variant === 'success',
+            'bg-muted text-foreground': variant === 'default',
+            'bg-destructive/10 text-destructive': variant === 'destructive',
+            'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400': variant === 'success',
           },
           className
         )}

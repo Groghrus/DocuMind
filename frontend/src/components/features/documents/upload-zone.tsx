@@ -49,10 +49,10 @@ export function UploadZone({ onUpload, uploading }: UploadZoneProps) {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onClick={() => fileInputRef.current?.click()}
-      className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors mb-6 ${
+      className={`rounded-card p-10 text-center cursor-pointer transition-colors mb-6 ${
         dragActive
-          ? 'border-primary bg-accent'
-          : 'border-border hover:border-primary/50 hover:bg-accent/50'
+          ? 'bg-mint-tint'
+          : 'bg-card'
       }`}
     >
       <input
@@ -63,7 +63,7 @@ export function UploadZone({ onUpload, uploading }: UploadZoneProps) {
         onChange={handleFileSelect}
         disabled={uploading}
       />
-      <UploadSimpleIcon size={40} className="mx-auto text-muted-foreground mb-3" weight="duotone" />
+      <UploadSimpleIcon size={40} className="mx-auto text-muted-foreground mb-3" weight="regular" />
       <p className="text-sm font-medium">
         {dragActive ? t('dragDropActive') : t('dragDrop')}
       </p>

@@ -17,15 +17,15 @@ export function SearchTabs({ mode, onChange }: SearchTabsProps) {
   ];
 
   return (
-    <div className="flex gap-2 mb-4">
+    <div className="flex gap-2.5 mb-5">
       {tabs.map(({ key, label, icon: Icon }) => (
         <button
           key={key}
           onClick={() => onChange(key)}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+          className={`flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium transition-colors ${
             mode === key
               ? 'bg-primary text-primary-foreground'
-              : 'bg-card border border-border hover:bg-accent'
+              : 'bg-card text-foreground hover:bg-accent'
           }`}
         >
           <Icon size={18} />

@@ -39,7 +39,13 @@
     "registerButton": "Register",
     "noAccount": "No account?",
     "hasAccount": "Already have an account?",
-    "invalidCredentials": "Invalid email or password"
+    "invalidCredentials": "Invalid email or password",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required",
+    "invalidEmail": "Invalid email",
+    "passwordTooShort": "Password must be at least 6 characters",
+    "registerSuccess": "Account created, signing in...",
+    "sessionExpired": "Session expired, please log in again"
   },
   "documents": {
     "title": "Documents",
@@ -61,7 +67,20 @@
     "uploadSuccess": "Document uploaded",
     "uploadError": "Upload error",
     "supportedFormats": "Supported formats: PDF, DOCX, XLSX, TXT",
-    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone."
+    "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone.",
+    "details": "Document details",
+    "viewDetails": "Details",
+    "extractedFields": "Extracted fields",
+    "extractedText": "Extracted text",
+    "noFields": "No fields extracted",
+    "noText": "No text extracted",
+    "errorDetails": "Processing error",
+    "searchPlaceholder": "Search by filename...",
+    "filterStatus": "Status",
+    "allStatuses": "All statuses",
+    "sortNewest": "Newest first",
+    "sortName": "By name",
+    "createdAt": "Uploaded"
   },
   "chat": {
     "newSession": "New session",
@@ -71,7 +90,13 @@
     "thinking": "Thinking...",
     "title": "Chat",
     "untitledSession": "New session",
-    "startConversation": "Start a conversation"
+    "startConversation": "Start a conversation",
+    "toolResult": "Tool result",
+    "streamError": "Failed to get a response",
+    "renameSession": "Rename session",
+    "sessionTitlePlaceholder": "Session title",
+    "renameSuccess": "Session renamed",
+    "loadingMessages": "Loading messages..."
   },
   "tasks": {
     "title": "Tasks",
@@ -90,7 +115,9 @@
     "taskCreated": "Task created",
     "taskDeleted": "Task deleted",
     "noTasks": "No tasks",
-    "createFirstTask": "Create your first task by clicking the button above"
+    "createFirstTask": "Create your first task by clicking the button above",
+    "titleRequired": "Task title is required",
+    "undoDeleted": "Task deleted"
   },
   "metrics": {
     "title": "Metrics",
@@ -129,6 +156,63 @@
     "role": "Role",
     "admin": "Admin",
     "user": "User",
-    "guest": "Guest"
+    "guest": "Guest",
+    "systemStatus": "System status",
+    "backend": "Backend",
+    "version": "Version"
+  },
+  "ui": {
+    "retry": "Retry",
+    "close": "Close",
+    "undo": "Undo",
+    "details": "Details",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "all": "All",
+    "sort": "Sort",
+    "online": "Online",
+    "offline": "Unavailable",
+    "check": "Check",
+    "errorTitle": "Something went wrong",
+    "errorDetails": "Error details",
+    "validationError": "Please check the form",
+    "noResultsFilter": "No results match your filters"
+  },
+  "dashboard": {
+    "pipelineEyebrow": "Data architecture",
+    "pipelineTitle": "How DocuMind works",
+    "legendDocFlow": "Document flow",
+    "legendVector": "Vectorization",
+    "legendAutomation": "Automation",
+    "step1": "Document upload",
+    "step1Tech": "PDF · DOCX · XLSX · TXT",
+    "step2": "Text extraction",
+    "step2Tech": "PyMuPDF · python-docx · openpyxl",
+    "step3": "Type & fields as JSON",
+    "step3Tech": "Groq · gpt-oss-20b · Pydantic",
+    "step4": "Chunks & vectors",
+    "step4Tech": "Jina AI · 1024 dim",
+    "step5": "Vector database",
+    "step5Tech": "Qdrant Cloud · Neon PG",
+    "step6": "Search & assistant",
+    "step6Tech": "Function calling · SSE",
+    "step7": "Answer with citations",
+    "step7Tech": "Source · score · page",
+    "automation": "n8n → Telegram",
+    "automationTech": "Dify · evaluation",
+    "webhookLabel": "webhook · document.ready",
+    "activityTitle": "Activity over 8 weeks",
+    "activitySub": "Documents and chat messages by week",
+    "docsLegend": "Documents",
+    "messagesLegend": "Messages",
+    "statusTitle": "Document statuses",
+    "statusSub": "Current processing",
+    "statusReady": "Ready",
+    "statusProcessing": "Processing",
+    "statusFailed": "Failed",
+    "documentsUnit": "documents",
+    "taskStatusTitle": "Tasks by status",
+    "taskStatusSub": "Current task distribution",
+    "generatedAt": "Updated"
   }
 }

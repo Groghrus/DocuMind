@@ -2,23 +2,28 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { PageShell } from '@/components/page-shell';
 import { PageHeader } from '@/components/page-header';
 import { ChatSidebar } from '@/components/features/chat/chat-sidebar';
 import { ChatMessageList } from '@/components/features/chat/chat-message-list';
 import { ChatInput } from '@/components/features/chat/chat-input';
 import { chatApi, ChatSession, ChatMessage } from '@/lib/api';
+import { useToast } from '@/components/ui/toast';
 
 let messageIdCounter = 0;
 
-function buildMessage(sessionId: string, role: ChatMessage['role'], content: string): ChatMessage {
+function buildMessage(
+  sessionId: string,
+  role: ChatMessage['role'],
+  content: string,
+  toolCalls: ChatMessage['tool_calls'] = null
+): ChatMessage {
   messageIdCounter += 1;
   return {
     id: `${sessionId}-${role}-${messageIdCounter}`,
     session_id: sessionId,
     role,
     content,
-    tool_calls: null,
+    tool_calls: toolCalls,
     created_at: '',
   };
 }
@@ -26,6 +31,7 @@ function buildMessage(sessionId: string, role: ChatMessage['role'], content: str
 export default function ChatPage() {
   const t = useTranslations('chat');
   const tc = useTranslations('common');
+  const { toast } = useToast();
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSession, setActiveSession] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -33,6 +39,7 @@ export default function ChatPage() {
   const [streaming, setStreaming] = useState(false);
   const [streamText, setStreamText] = useState('');
   const [loading, setLoading] = useState(true);
+  const [messagesLoading, setMessagesLoading] = useState(false);
   const [error, setError] = useState('');
 
   const fetchSessions = useCallback(async () => {
@@ -50,11 +57,15 @@ export default function ChatPage() {
   }, [activeSession, tc]);
 
   const fetchMessages = useCallback(async (sessionId: string) => {
+    setMessagesLoading(true);
+    setMessages([]);
     try {
       const res = await chatApi.getMessages(sessionId);
       setMessages(res.data);
     } catch {
       setError(tc('error'));
+    } finally {
+      setMessagesLoading(false);
     }
   }, [tc]);
 
@@ -65,6 +76,18 @@ export default function ChatPage() {
   useEffect(() => {
     if (activeSession) fetchMessages(activeSession);
   }, [activeSession, fetchMessages]);
+
+  const handleRename = async (id: string, title: string) => {
+    try {
+      const res = await chatApi.renameSession(id, title);
+      setSessions((prev) => prev.map((s) => (s.id === id ? res.data : s)));
+      toast(t('renameSuccess'), 'success');
+    } catch {
+      setError(tc('error'));
+      toast(tc('error'), 'error');
+      throw new Error('rename failed');
+    }
+  };
 
   const createSession = async () => {
     try {
@@ -117,7 +140,15 @@ export default function ChatPage() {
             if (data === '[DONE]') continue;
             try {
               const parsed = JSON.parse(data);
-              if (parsed.content) {
+              if (parsed.type === 'tool_result') {
+                const result = typeof parsed.result === 'string'
+                  ? parsed.result
+                  : JSON.stringify(parsed.result, null, 2);
+                setMessages((prev) => [
+                  ...prev,
+                  buildMessage(activeSession, 'tool', result, { name: parsed.name }),
+                ]);
+              } else if (parsed.content) {
                 fullText += parsed.content;
                 setStreamText(fullText);
               }
@@ -137,18 +168,19 @@ export default function ChatPage() {
         ...prev,
         buildMessage(activeSession, 'assistant', tc('error')),
       ]);
+      toast(t('streamError'), 'error');
     } finally {
       setStreaming(false);
     }
   };
 
   return (
-    <PageShell>
+    <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
         {error && (
-          <div className="px-6 pt-4">
-            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
+          <div className="px-4 md:px-8 pt-4">
+            <div className="p-3 bg-destructive/10 rounded-panel text-destructive text-sm">
               {error}
             </div>
           </div>
@@ -159,6 +191,7 @@ export default function ChatPage() {
             activeSession={activeSession}
             onSelect={setActiveSession}
             onCreate={createSession}
+            onRename={handleRename}
             onDelete={async (id) => {
               try {
                 await chatApi.deleteSession(id);
@@ -175,7 +208,7 @@ export default function ChatPage() {
           <div className="flex-1 flex flex-col min-w-0">
             <ChatMessageList
               messages={messages}
-              loading={loading}
+              loading={loading || messagesLoading}
               streaming={streaming}
               streamText={streamText}
             />
@@ -188,6 +221,6 @@ export default function ChatPage() {
           </div>
         </div>
       </main>
-    </PageShell>
+    </>
   );
 }

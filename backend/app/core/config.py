@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
 
-    cors_origins: str = "http://localhost:3000"
+    cors_origins: str = "http://localhost:3000,http://localhost:3002"
 
     database_url: str = "postgresql+asyncpg://documind:documind@localhost:5432/documind"
     qdrant_url: str = "http://localhost:6333"

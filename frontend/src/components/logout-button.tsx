@@ -22,7 +22,7 @@ export function LogoutButton() {
     <>
       <button
         onClick={() => setConfirmOpen(true)}
-        className="w-full flex items-center gap-2 px-3 py-2 text-sm font-medium text-destructive hover:bg-accent rounded-lg transition-colors"
+        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-foreground bg-accent hover:opacity-80 rounded-md transition-colors"
         aria-label={t('logout')}
       >
         <SignOutIcon size={20} />

@@ -1,11 +1,12 @@
 {
   "name": "documind",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "concurrently -s cmd -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000",
-    "dev:frontend": "cd frontend && npm run dev -- -p 3002",
+    "dev:frontend": "cd frontend && npm run dev -- -p 3002 --turbo",
+    "dev:frontend:webpack": "cd frontend && npm run dev -- -p 3002",
     "dev:frontend:3000": "cd frontend && npm run dev",
     "stop": "kill-port 8000 3002",
     "migrate": "cd backend && .venv/Scripts/alembic upgrade head",

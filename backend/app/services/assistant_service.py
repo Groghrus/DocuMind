@@ -36,6 +36,19 @@ async def get_messages(db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UU
     return list(result.scalars().all())
 
 
+async def rename_session(
+    db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UUID, title: str
+) -> ChatSession | None:
+    sess = await db.execute(select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == user_id))
+    session = sess.scalar_one_or_none()
+    if session is None:
+        return None
+    session.title = title
+    await db.commit()
+    await db.refresh(session)
+    return session
+
+
 async def delete_session(db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UUID) -> bool:
     sess = await db.execute(select(ChatSession).where(ChatSession.id == session_id, ChatSession.user_id == user_id))
     session = sess.scalar_one_or_none()

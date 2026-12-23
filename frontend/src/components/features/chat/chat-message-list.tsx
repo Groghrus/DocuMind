@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
-import { LoadingState } from '@/components/ui/loading-state';
+import { SkeletonMessages } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Scrollable } from '@/components/ui/scrollable';
 import { SpinnerIcon, ChatCircleIcon } from '@phosphor-icons/react/ssr';
@@ -16,7 +16,6 @@ interface ChatMessageListProps {
 
 export function ChatMessageList({ messages, loading, streaming, streamText }: ChatMessageListProps) {
   const t = useTranslations('chat');
-  const tc = useTranslations('common');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,15 +23,17 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
   }, [messages, streamText]);
 
   if (loading) {
-    return <LoadingState>{tc('loading')}</LoadingState>;
+    return <SkeletonMessages label={t('loadingMessages')} />;
   }
 
   if (messages.length === 0 && !streaming) {
     return (
-      <EmptyState
-        icon={<ChatCircleIcon size={48} />}
-        title={t('startConversation')}
-      />
+      <div className="flex-1 flex items-center justify-center">
+        <EmptyState
+          icon={<ChatCircleIcon size={48} />}
+          title={t('startConversation')}
+        />
+      </div>
     );
   }
 
@@ -43,7 +44,7 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
       ))}
       {streaming && streamText && (
         <div className="flex justify-start">
-          <div className="max-w-[70%] rounded-2xl px-4 py-2.5 bg-card border border-border">
+          <div className="max-w-[70%] rounded-panel px-4 py-3 bg-card text-foreground">
             <p className="whitespace-pre-wrap text-sm">{streamText}</p>
             <span className="inline-block w-2 h-4 bg-primary animate-pulse ml-1" />
           </div>
@@ -51,7 +52,7 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
       )}
       {streaming && !streamText && (
         <div className="flex justify-start">
-          <div className="rounded-2xl px-4 py-2.5 bg-card border border-border">
+          <div className="rounded-panel px-4 py-3 bg-card text-foreground">
             <SpinnerIcon size={20} className="animate-spin text-primary" />
           </div>
         </div>

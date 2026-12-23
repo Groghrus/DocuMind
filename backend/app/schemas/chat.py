@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ChatSessionResponse(BaseModel):
@@ -25,3 +25,7 @@ class ChatMessageResponse(BaseModel):
 
 class SendMessageRequest(BaseModel):
     content: str
+
+
+class RenameSessionRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=256)
