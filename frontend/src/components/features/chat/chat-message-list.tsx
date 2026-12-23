@@ -43,7 +43,7 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
       ))}
       {streaming && streamText && (
         <div className="flex justify-start">
-          <div className="max-w-[70%] rounded-2xl px-4 py-2.5 bg-card border border-border">
+          <div className="max-w-[70%] rounded-panel px-4 py-3 bg-card text-foreground">
             <p className="whitespace-pre-wrap text-sm">{streamText}</p>
             <span className="inline-block w-2 h-4 bg-primary animate-pulse ml-1" />
           </div>
@@ -51,7 +51,7 @@ export function ChatMessageList({ messages, loading, streaming, streamText }: Ch
       )}
       {streaming && !streamText && (
         <div className="flex justify-start">
-          <div className="rounded-2xl px-4 py-2.5 bg-card border border-border">
+          <div className="rounded-panel px-4 py-3 bg-card text-foreground">
             <SpinnerIcon size={20} className="animate-spin text-primary" />
           </div>
         </div>

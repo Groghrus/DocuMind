@@ -5,6 +5,17 @@ const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '20px',
+        panel: '12px',
+        pill: '40px',
+      },
+      boxShadow: {
+        graf: 'var(--shadow-lg)',
+      },
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
@@ -28,6 +39,15 @@ const config: Config = {
           DEFAULT: 'var(--card)',
           foreground: 'var(--card-foreground)',
         },
+        sidebar: {
+          DEFAULT: 'var(--sidebar)',
+          foreground: 'var(--sidebar-foreground)',
+          primary: 'var(--sidebar-primary)',
+          'primary-foreground': 'var(--sidebar-primary-foreground)',
+          accent: 'var(--sidebar-accent)',
+          'accent-foreground': 'var(--sidebar-accent-foreground)',
+          border: 'var(--sidebar-border)',
+        },
         border: 'var(--border)',
         ring: 'var(--ring)',
         destructive: {
@@ -39,6 +59,10 @@ const config: Config = {
           foreground: 'var(--popover-foreground)',
         },
         input: 'var(--input)',
+        'mint-signal': 'var(--mint)',
+        'moss-signal': 'var(--moss)',
+        'sky-signal': 'var(--sky)',
+        'mint-tint': 'var(--mint-tint)',
       },
     },
   },

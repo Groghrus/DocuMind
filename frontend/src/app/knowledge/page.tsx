@@ -79,9 +79,9 @@ export default function KnowledgePage() {
     <PageShell>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-6 flex-1 overflow-y-auto">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <div className="p-8 flex-1 overflow-y-auto">
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1]">{t('title')}</h1>
             <div>
               <input
                 ref={fileInputRef}
@@ -103,7 +103,7 @@ export default function KnowledgePage() {
 
           <SearchTabs mode={mode} onChange={setMode} />
 
-          <div className="flex gap-2 mb-6">
+          <div className="flex gap-3 mb-8">
             <div className="relative flex-1">
               <input
                 type="text"
@@ -111,7 +111,7 @@ export default function KnowledgePage() {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 placeholder={t('searchPlaceholder')}
-                className="w-full px-4 py-2.5 border border-border rounded-lg bg-input focus:ring-2 focus:ring-ring focus:border-transparent"
+                className="w-full h-11 px-4 py-2.5 rounded-md bg-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/15 transition-shadow"
               />
               {query && (
                 <button
@@ -126,7 +126,7 @@ export default function KnowledgePage() {
             <button
               onClick={handleSearch}
               disabled={loading || !query.trim()}
-              className="px-6 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-colors disabled:opacity-50"
+              className="px-5 h-11 bg-primary text-primary-foreground rounded-md text-sm font-medium shadow-graf hover:opacity-90 transition-colors disabled:opacity-50"
             >
               {loading ? tc('loading') : mode === 'search' ? t('search') : t('ask')}
             </button>

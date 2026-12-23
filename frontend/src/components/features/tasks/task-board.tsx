@@ -19,10 +19,10 @@ export function TaskBoard({ tasks, onEdit, onDelete, onStatusChange }: TaskBoard
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {columns.map((col) => (
-        <div key={col.key} className="bg-card rounded-xl border border-border p-4 flex flex-col max-h-[70vh]">
-          <h3 className="font-semibold mb-3 text-sm text-muted-foreground uppercase tracking-wide shrink-0">
+        <div key={col.key} className="flex flex-col max-h-[70vh]">
+          <h3 className="font-semibold mb-4 px-1 text-xs text-muted-foreground uppercase tracking-wide shrink-0">
             {col.label}
           </h3>
           <Scrollable className="space-y-2 pr-1">

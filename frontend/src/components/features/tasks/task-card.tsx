@@ -30,7 +30,7 @@ interface TaskCardProps {
 
 export function TaskCard({ task, columns, onEdit, onDelete, onStatusChange }: TaskCardProps) {
   return (
-    <div className="bg-background rounded-lg border border-border p-3 group">
+    <div className="bg-card rounded-panel p-4 group">
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
           <p className="font-medium text-sm truncate">{task.title}</p>

@@ -23,7 +23,7 @@ export function ChatSidebar({ sessions, activeSession, onSelect, onCreate, onDel
   };
 
   return (
-    <div className="w-64 border-r border-border bg-card p-4 flex flex-col shrink-0">
+    <div className="w-64 bg-background p-4 flex flex-col shrink-0">
       <Button onClick={onCreate} className="w-full mb-4">
         <PlusIcon size={16} />
         {t('newSession')}
@@ -33,10 +33,10 @@ export function ChatSidebar({ sessions, activeSession, onSelect, onCreate, onDel
           <div key={s.id} className="group relative">
             <button
               onClick={() => onSelect(s.id)}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors pr-8 ${
+              className={`w-full text-left px-3 py-2.5 rounded-md text-sm transition-colors pr-8 ${
                 activeSession === s.id
-                  ? 'bg-accent text-accent-foreground'
-                  : 'hover:bg-accent/50'
+                  ? 'bg-card font-medium text-foreground'
+                  : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
               }`}
             >
               {s.title || t('untitledSession')}
@@ -71,7 +71,7 @@ export function ChatSidebar({ sessions, activeSession, onSelect, onCreate, onDel
                     e.stopPropagation();
                     setConfirmId(null);
                   }}
-                  className="text-xs px-1.5 py-0.5 border border-border rounded"
+                  className="text-xs px-1.5 py-0.5 bg-accent text-foreground rounded"
                 >
                   ✕
                 </button>

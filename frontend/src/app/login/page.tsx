@@ -40,12 +40,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background text-foreground">
+    <div className="relative min-h-screen flex items-center justify-center bg-background text-foreground px-4">
+      <div
+        className="absolute top-0 left-0 right-0 py-2.5 px-4 text-center text-sm font-medium text-white"
+        style={{ background: 'linear-gradient(89.97deg, rgb(25, 160, 95) 0.02%, rgb(13, 127, 140) 123.85%)' }}
+      >
+        DocuMind — AI-платформа обработки документов и базы знаний
+      </div>
       <div className="w-full max-w-md">
-        <div className="bg-card rounded-2xl shadow-lg p-8 border border-border text-card-foreground">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-primary">DocuMind</h1>
-            <p className="text-muted-foreground mt-2">{t('loginTitle')}</p>
+        <div className="bg-card rounded-card shadow-graf p-8 text-card-foreground">
+          <div className="mb-8">
+            <h1 className="text-[40px] font-semibold leading-[1.1] tracking-[-1px] text-foreground">DocuMind</h1>
+            <p className="text-muted-foreground mt-3 text-base">{t('loginTitle')}</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
@@ -83,14 +89,14 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="mt-6 pt-6 border-t border-border">
+          <div className="mt-4">
             <Button
               variant="outline"
               onClick={(e) => handleLogin(e as unknown as React.FormEvent, 'guest@example.com', 'guest123')}
               disabled={loading}
               className="w-full"
             >
-              <UserCircleIcon size={20} className="text-primary" />
+              <UserCircleIcon size={20} className="text-muted-foreground" />
               {tc('guestLogin')}
             </Button>
           </div>

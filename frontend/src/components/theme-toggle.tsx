@@ -15,15 +15,15 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isLight ? 'dark' : 'light')}
-      className="p-2 rounded-lg hover:bg-accent transition-colors"
+      className="h-9 w-9 flex items-center justify-center rounded-pill bg-card hover:bg-accent transition-colors"
       aria-label={t('toggleTheme')}
       suppressHydrationWarning
     >
       {mounted ? (
         !isLight ? (
-          <MoonStarsIcon className="h-5 w-5 text-primary" />
+          <MoonStarsIcon className="h-4 w-4 text-foreground" />
         ) : (
-          <SunIcon className="h-5 w-5 text-primary" />
+          <SunIcon className="h-4 w-4 text-foreground" />
         )
       ) : (
         <span className="block h-5 w-5" />

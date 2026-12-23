@@ -62,11 +62,11 @@ export default function MetricsPage() {
 
   const statCards = metrics
     ? [
-        { label: t('users'), value: metrics.users_total, icon: UsersIcon, color: 'text-blue-500', detail: Object.entries(metrics.users_by_role).map(([k, v]) => `${k}: ${v}`).join(', ') },
-        { label: t('documents'), value: metrics.documents_total, icon: FileTextIcon, color: 'text-emerald-500', detail: Object.entries(metrics.documents_by_status).map(([k, v]) => `${k}: ${v}`).join(', ') },
-        { label: t('tasks'), value: metrics.tasks_total, icon: CheckSquareIcon, color: 'text-amber-500', detail: Object.entries(metrics.tasks_by_status).map(([k, v]) => `${k}: ${v}`).join(', ') || '—' },
-        { label: t('knowledge'), value: metrics.knowledge_documents, icon: DatabaseIcon, color: 'text-violet-500', detail: `${metrics.knowledge_chunks} chunks` },
-        { label: t('chatSessions'), value: metrics.chat_sessions, icon: ChatCircleIcon, color: 'text-rose-500', detail: `${metrics.chat_messages} messages` },
+        { label: t('users'), value: metrics.users_total, icon: UsersIcon, color: 'text-foreground', detail: Object.entries(metrics.users_by_role).map(([k, v]) => `${k}: ${v}`).join(', ') },
+        { label: t('documents'), value: metrics.documents_total, icon: FileTextIcon, color: 'text-foreground', detail: Object.entries(metrics.documents_by_status).map(([k, v]) => `${k}: ${v}`).join(', ') },
+        { label: t('tasks'), value: metrics.tasks_total, icon: CheckSquareIcon, color: 'text-foreground', detail: Object.entries(metrics.tasks_by_status).map(([k, v]) => `${k}: ${v}`).join(', ') || '—' },
+        { label: t('knowledge'), value: metrics.knowledge_documents, icon: DatabaseIcon, color: 'text-foreground', detail: `${metrics.knowledge_chunks} chunks` },
+        { label: t('chatSessions'), value: metrics.chat_sessions, icon: ChatCircleIcon, color: 'text-foreground', detail: `${metrics.chat_messages} messages` },
       ]
     : [];
 
@@ -74,8 +74,8 @@ export default function MetricsPage() {
     <PageShell>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-6 flex-1 overflow-y-auto">
-          <h1 className="text-2xl font-bold mb-6">{t('title')}</h1>
+        <div className="p-8 flex-1 overflow-y-auto">
+          <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1] mb-8">{t('title')}</h1>
 
           {!isAdmin ? (
             <NoAccess />
@@ -85,14 +85,14 @@ export default function MetricsPage() {
             <Alert variant="destructive">{error}</Alert>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {statCards.map((card) => (
                   <StatCard key={card.label} {...card} />
                 ))}
               </div>
 
               {metrics && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <BreakdownCard title={t('byStatus')} items={metrics.documents_by_status} />
                   <BreakdownCard title={t('byType')} items={metrics.documents_by_type} />
                 </div>

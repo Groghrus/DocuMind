@@ -2,66 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ash theme (light) - default */
+/* Grafbase theme (light) — surface-based separation without borders */
 :root {
-  --background: #f5f2ee;
-  --foreground: #2a2520;
-  --primary: #8c8277;
+  --background: #eaeaea;
+  --foreground: #1b1b1b;
+  --primary: #1b1b1b;
   --primary-foreground: #ffffff;
-  --secondary: #ebe7e2;
-  --secondary-foreground: #5a5248;
-  --muted: #e8e4e0;
-  --muted-foreground: #7a7268;
-  --accent: #ddd8d2;
-  --accent-foreground: #2a2520;
-  --card: #faf8f5;
-  --card-foreground: #2a2520;
-  --border: #d5d0ca;
-  --ring: #8c8277;
-  --sidebar: #f0ece7;
-  --sidebar-foreground: #5a5248;
-  --sidebar-primary: #8c8277;
-  --sidebar-accent: #e8e4e0;
+  --secondary: #e5e5e8;
+  --secondary-foreground: #1b1b1b;
+  --muted: #f2f2f4;
+  --muted-foreground: #60646c;
+  --accent: #e5e5e8;
+  --accent-foreground: #1b1b1b;
+  --card: #ffffff;
+  --card-foreground: #1b1b1b;
+  --border: #d8d9df;
+  --ring: #1b1b1b;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1b1b;
+  --sidebar-primary: #1b1b1b;
+  --sidebar-accent: #eaeaea;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent-foreground: #2a2520;
-  --sidebar-border: #d5d0ca;
-  --sidebar-ring: #8c8277;
-  --destructive: #ef4444;
+  --sidebar-accent-foreground: #1b1b1b;
+  --sidebar-border: #e0e1e6;
+  --sidebar-ring: #1b1b1b;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --popover: #faf8f5;
-  --popover-foreground: #2a2520;
-  --input: #d5d0ca;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b1b;
+  --input: #f2f2f4;
+
+  /* Grafbase signature shadow — primary CTA and elevated preview panels only */
+  --shadow-lg: rgba(0, 0, 0, 0.15) 0px 4px 20px 0px;
+
+  /* Cool triad — data visualizations and integration tiles only */
+  --mint: #00f2e6;
+  --moss: #8dc63f;
+  --sky: #00b9f1;
+  --mint-tint: #e6f8f5;
 }
 
-/* Ash theme (dark) */
+/* Grafbase theme (dark) — soft graphite surfaces, no pure black */
 .dark {
-  --background: #1a1816;
-  --foreground: #e8e4e0;
-  --primary: #8c8277;
-  --primary-foreground: #ffffff;
-  --secondary: #282522;
-  --secondary-foreground: #b0a89e;
-  --muted: #22201c;
-  --muted-foreground: #7a7268;
-  --accent: #302c28;
-  --accent-foreground: #e8e4e0;
-  --card: #1a1816;
-  --card-foreground: #e8e4e0;
-  --border: #35302a;
-  --ring: #8c8277;
-  --sidebar: #12100e;
-  --sidebar-foreground: #7a7268;
-  --sidebar-primary: #8c8277;
-  --sidebar-accent: #282522;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent-foreground: #e8e4e0;
-  --sidebar-border: #35302a;
-  --sidebar-ring: #8c8277;
+  --background: #2c2d32;
+  --foreground: #eef0f2;
+  --primary: #eef0f2;
+  --primary-foreground: #24252a;
+  --secondary: #43454d;
+  --secondary-foreground: #eef0f2;
+  --muted: #2f3137;
+  --muted-foreground: #a8aab4;
+  --accent: #3f4149;
+  --accent-foreground: #eef0f2;
+  --card: #35373d;
+  --card-foreground: #eef0f2;
+  --border: #484a54;
+  --ring: #eef0f2;
+  --sidebar: #35373d;
+  --sidebar-foreground: #eef0f2;
+  --sidebar-primary: #eef0f2;
+  --sidebar-accent: #43454d;
+  --sidebar-primary-foreground: #24252a;
+  --sidebar-accent-foreground: #eef0f2;
+  --sidebar-border: #484a54;
+  --sidebar-ring: #eef0f2;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --popover: #1a1816;
-  --popover-foreground: #e8e4e0;
-  --input: #35302a;
+  --popover: #35373d;
+  --popover-foreground: #eef0f2;
+  --input: #292a30;
+
+  --shadow-lg: rgba(0, 0, 0, 0.22) 0px 4px 20px 0px;
+
+  --mint: #00f2e6;
+  --moss: #8dc63f;
+  --sky: #00b9f1;
+  --mint-tint: rgba(0, 242, 230, 0.14);
 }
 
 body {
@@ -80,19 +96,18 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-foreground);
+  background: var(--accent);
   border-radius: 4px;
-  opacity: 0.5;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--foreground);
+  background: var(--muted-foreground);
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--muted-foreground) transparent;
+  scrollbar-color: var(--accent) transparent;
 }
 
 /* Hide horizontal overflow on body */

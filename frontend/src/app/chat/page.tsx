@@ -148,7 +148,7 @@ export default function ChatPage() {
         <PageHeader title={t('title')} />
         {error && (
           <div className="px-6 pt-4">
-            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-destructive text-sm">
+            <div className="p-3 bg-destructive/10 rounded-panel text-destructive text-sm">
               {error}
             </div>
           </div>

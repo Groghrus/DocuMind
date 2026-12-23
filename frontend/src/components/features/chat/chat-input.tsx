@@ -13,7 +13,7 @@ interface ChatInputProps {
 export function ChatInput({ value, onChange, onSend, disabled }: ChatInputProps) {
   const t = useTranslations('chat');
   return (
-    <div className="border-t border-border p-4 shrink-0">
+    <div className="p-5 pt-3 bg-background shrink-0">
       <div className="flex gap-2 max-w-4xl mx-auto">
         <Input
           type="text"

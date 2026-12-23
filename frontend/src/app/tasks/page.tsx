@@ -118,9 +118,9 @@ export default function TasksPage() {
     <PageShell>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('title')} />
-        <div className="p-6 flex-1 overflow-y-auto">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold">{t('title')}</h1>
+        <div className="p-8 flex-1 overflow-y-auto">
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1]">{t('title')}</h1>
             <Button onClick={openCreate}>
               <PlusIcon size={20} />
               {t('newTask')}

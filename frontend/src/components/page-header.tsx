@@ -8,9 +8,9 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, actions }: PageHeaderProps) {
   return (
-    <header className="h-16 border-b border-border bg-card flex items-center justify-between px-6 shrink-0">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <div className="flex items-center gap-3">
+    <header className="h-20 bg-background flex items-center justify-between px-8 shrink-0">
+      <h2 className="text-xl font-semibold tracking-[-0.025em]">{title}</h2>
+      <div className="flex items-center gap-2.5">
         {actions}
         <LanguageSwitcher />
         <ThemeToggle />

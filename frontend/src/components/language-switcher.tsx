@@ -20,12 +20,12 @@ export function LanguageSwitcher() {
   return (
     <button
       onClick={handleSwitch}
-      className="flex items-center gap-1.5 px-2 py-1.5 text-sm rounded-lg hover:bg-accent transition-colors min-w-[3rem] justify-center"
+      className="flex items-center gap-1.5 h-9 px-3.5 text-sm rounded-pill bg-card hover:bg-accent transition-colors justify-center"
       aria-label="Switch language"
       suppressHydrationWarning
     >
-      <GlobeIcon weight="regular" className="h-4 w-4 text-primary" />
-      <span className="text-xs font-medium">{mounted ? label : '..'}</span>
+      <GlobeIcon weight="regular" className="h-4 w-4 text-muted-foreground" />
+      <span className="text-xs font-medium text-foreground">{mounted ? label : '..'}</span>
     </button>
   );
 }
