@@ -56,7 +56,11 @@ export function DocumentDetails({ document, onClose }: DocumentDetailsProps) {
                 <div key={key} className="flex items-start justify-between gap-4 text-sm">
                   <span className="text-muted-foreground shrink-0">{key}</span>
                   <span className="font-medium text-right break-all">
-                    {typeof value === 'object' ? JSON.stringify(value) : String(value ?? '—')}
+                    {value === null || value === undefined || value === ''
+                      ? '—'
+                      : typeof value === 'object'
+                        ? JSON.stringify(value)
+                        : String(value)}
                   </span>
                 </div>
               ))}

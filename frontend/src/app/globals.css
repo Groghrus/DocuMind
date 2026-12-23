@@ -114,3 +114,48 @@ body {
 html, body {
   overflow-x: hidden;
 }
+
+/* ── Dashboard: pipeline scheme & charts ── */
+@keyframes dmNodeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dmFlow { to { stroke-dashoffset: -416; } }
+@keyframes dmDraw { to { stroke-dashoffset: 0; } }
+@keyframes dmFade { to { opacity: 1; } }
+@keyframes dmSpin { from { stroke-dasharray: 0 365; } }
+@keyframes dmGrow { to { width: var(--w); } }
+
+.dm-node { opacity: 0; animation: dmNodeIn .55s cubic-bezier(.2,.7,.3,1) forwards; }
+.dm-node .dm-body { fill: var(--card); transition: fill .2s ease; }
+.dm-node:hover .dm-body { fill: var(--mint-tint); }
+.dm-node .dm-halo { fill: none; stroke: var(--mint); stroke-width: 1.5; opacity: 0; transition: opacity .2s ease; }
+.dm-node:hover .dm-halo { opacity: .7; }
+.dm-node .dm-num { font-size: 11px; font-weight: 600; fill: var(--muted-foreground); letter-spacing: .08em; }
+.dm-node .dm-title { font-size: 14px; font-weight: 600; fill: var(--foreground); }
+.dm-node .dm-tech { font-size: 11px; fill: var(--muted-foreground); }
+.dm-node .dm-tile { fill: var(--mint-tint); }
+
+.dm-link { fill: none; stroke: var(--border); stroke-width: 2; stroke-linecap: round; }
+.dm-pulse {
+  fill: none; stroke: var(--sky); stroke-width: 3; stroke-linecap: round;
+  stroke-dasharray: 16 400; animation: dmFlow 3.2s linear infinite;
+}
+.dm-pulse.dm-mint { stroke: var(--mint); animation-delay: .35s; }
+.dm-pulse.dm-moss { stroke: var(--moss); animation-delay: .7s; }
+.dm-branch-label { font-size: 11px; font-weight: 500; fill: var(--muted-foreground); }
+
+.dm-grid { stroke: var(--muted); stroke-width: 1; }
+.dm-axis { font-size: 10px; fill: var(--muted-foreground); }
+.dm-draw {
+  fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 900; stroke-dashoffset: 900; animation: dmDraw 1.8s ease-out .3s forwards;
+}
+.dm-dot { opacity: 0; animation: dmFade .4s ease-out 1.6s forwards; }
+.dm-dot circle { stroke: var(--card); stroke-width: 2; }
+.dm-donut { fill: none; stroke-width: 16; stroke-linecap: round; animation: dmSpin 1.2s ease-out both; }
+.dm-bar { height: 100%; border-radius: 40px; width: 0; animation: dmGrow 1.3s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-node, .dm-pulse, .dm-draw, .dm-dot, .dm-donut, .dm-bar { animation: none !important; }
+  .dm-node, .dm-dot { opacity: 1; }
+  .dm-draw { stroke-dashoffset: 0; }
+  .dm-bar { width: var(--w); }
+}

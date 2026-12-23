@@ -19,6 +19,7 @@ out/
 # Data
 chroma_data/
 uploads/
+test_documents/
 *.sqlite3
 
 # IDE

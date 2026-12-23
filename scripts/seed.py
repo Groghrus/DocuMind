@@ -5,8 +5,11 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 
+from sqlalchemy import select
+
 from app.core.database import AsyncSessionLocal, engine, Base
 from app.models.user import User, UserRole
+from app.models.knowledge import KnowledgeDocument
 from app.core.security import hash_password
 from app.services.knowledge_service import index_document
 
@@ -17,7 +20,6 @@ async def main():
 
     async with AsyncSessionLocal() as db:
         # test user
-        from sqlalchemy import select
         existing = await db.execute(select(User).where(User.email == "demo@example.com"))
         if not existing.scalar_one_or_none():
             user = User(email="demo@example.com", password_hash=hash_password("demo123"), role=UserRole.user)
@@ -47,6 +49,15 @@ async def main():
     ]
     async with AsyncSessionLocal() as db:
         for title, text in docs:
+            existing_doc = await db.execute(
+                select(KnowledgeDocument).where(
+                    KnowledgeDocument.title == title,
+                    KnowledgeDocument.source == "seed",
+                )
+            )
+            if existing_doc.scalar_one_or_none():
+                print(f"already indexed: {title}")
+                continue
             await index_document(db, title, text, source="seed")
             print(f"indexed: {title}")
 

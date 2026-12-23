@@ -168,6 +168,35 @@ export const knowledgeApi = {
   ask: (question: string, limit = 5) => api.post<AskResponse>('/api/knowledge/ask', { question, limit }),
 };
 
+// ── Dashboard ──
+export interface ActivityPoint {
+  date: string;
+  documents: number;
+  messages: number;
+  tasks: number;
+  users: number;
+}
+
+export interface DashboardMetrics {
+  users_total: number;
+  users_by_role: Record<string, number>;
+  documents_total: number;
+  documents_by_status: Record<string, number>;
+  documents_by_type: Record<string, number>;
+  tasks_total: number;
+  tasks_by_status: Record<string, number>;
+  knowledge_documents: number;
+  knowledge_chunks: number;
+  chat_sessions: number;
+  chat_messages: number;
+  generated_at: string;
+  activity: ActivityPoint[];
+}
+
+export const dashboardApi = {
+  summary: () => api.get<DashboardMetrics>('/api/dashboard/summary'),
+};
+
 // ── Chat ──
 export interface ChatSession {
   id: string;
