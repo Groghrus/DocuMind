@@ -28,7 +28,7 @@ describe('Modal', () => {
         Content
       </Modal>
     );
-    fireEvent.click(screen.getByLabelText('Close'));
+    fireEvent.click(screen.getByLabelText('ui.close'));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

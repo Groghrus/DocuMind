@@ -1,3 +1,6 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 
 export function Skeleton({ className }: { className?: string }) {
@@ -5,8 +8,9 @@ export function Skeleton({ className }: { className?: string }) {
 }
 
 export function SkeletonTable({ rows = 5 }: { rows?: number }) {
+  const t = useTranslations('common');
   return (
-    <div className="rounded-card bg-card p-6 space-y-4" aria-busy="true" aria-label="Loading">
+    <div className="rounded-card bg-card p-6 space-y-4" aria-busy="true" aria-label={t('loading')}>
       <Skeleton className="h-4 w-1/3" />
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex items-center gap-4">
@@ -21,8 +25,9 @@ export function SkeletonTable({ rows = 5 }: { rows?: number }) {
 }
 
 export function SkeletonCards({ count = 3 }: { count?: number }) {
+  const t = useTranslations('common');
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label="Loading">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true" aria-label={t('loading')}>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="rounded-card bg-card p-7 space-y-4">
           <Skeleton className="h-4 w-1/2" />
@@ -35,8 +40,9 @@ export function SkeletonCards({ count = 3 }: { count?: number }) {
 }
 
 export function DashboardSkeleton() {
+  const t = useTranslations('common');
   return (
-    <div aria-busy="true" aria-label="Loading">
+    <div aria-busy="true" aria-label={t('loading')}>
       {/* 4 stat-карточки */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {Array.from({ length: 4 }).map((_, i) => (

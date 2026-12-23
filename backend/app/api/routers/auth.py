@@ -3,23 +3,17 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
-from app.core.security import create_access_token, create_refresh_token, hash_password, verify_password
-from app.models.user import User, UserRole
-from app.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenResponse, UserResponse
+from app.core.security import create_access_token, create_refresh_token, verify_password
+from app.models.user import User
+from app.schemas.auth import LoginRequest, RefreshRequest, RegisterRequest, TokenResponse
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
-@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/register", status_code=status.HTTP_403_FORBIDDEN)
 async def register(payload: RegisterRequest, db: AsyncSession = Depends(get_db)):
-    existing = await db.execute(select(User).where(User.email == payload.email))
-    if existing.scalar_one_or_none():
-        raise HTTPException(status_code=400, detail="Email already registered")
-    user = User(email=payload.email, password_hash=hash_password(payload.password), role=UserRole.user)
-    db.add(user)
-    await db.commit()
-    await db.refresh(user)
-    return user
+    """Self-registration is disabled; accounts are provisioned by the administrator."""
+    raise HTTPException(status_code=403, detail="Registration is disabled")
 
 
 @router.post("/login", response_model=TokenResponse)

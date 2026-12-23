@@ -21,7 +21,12 @@
     "logoutConfirm": "Вы уверены, что хотите выйти?",
     "deleteConfirm": "Удалить документ?",
     "deleteConfirmText": "Вы уверены, что хотите удалить этот документ? Это действие нельзя отменить.",
-    "confirm": "Подтвердить"
+    "confirm": "Подтвердить",
+    "home": "На главную",
+    "openMenu": "Открыть меню",
+    "clear": "Очистить",
+    "dismiss": "Закрыть уведомление",
+    "edit": "Редактировать"
   },
   "nav": {
     "dashboard": "Дашборд",
@@ -34,17 +39,12 @@
   },
   "auth": {
     "loginTitle": "Вход в DocuMind",
-    "registerTitle": "Регистрация",
+    "banner": "DocuMind — AI-платформа обработки документов и базы знаний",
     "loginButton": "Войти",
-    "registerButton": "Зарегистрироваться",
-    "noAccount": "Нет аккаунта?",
-    "hasAccount": "Уже есть аккаунт?",
     "invalidCredentials": "Неверный email или пароль",
     "emailRequired": "Введите email",
     "passwordRequired": "Введите пароль",
     "invalidEmail": "Некорректный email",
-    "passwordTooShort": "Пароль должен быть не короче 6 символов",
-    "registerSuccess": "Аккаунт создан, выполняется вход...",
     "sessionExpired": "Сессия истекла, войдите снова"
   },
   "documents": {
@@ -179,6 +179,7 @@
     "noResultsFilter": "Ничего не найдено по заданным фильтрам"
   },
   "dashboard": {
+    "systemDescription": "AI-платформа обработки документов. Загрузите документы, задавайте вопросы, управляйте задачами.",
     "pipelineEyebrow": "Архитектура данных",
     "pipelineTitle": "Как работает DocuMind",
     "legendDocFlow": "Поток документа",
@@ -214,5 +215,12 @@
     "taskStatusTitle": "Задачи по статусам",
     "taskStatusSub": "Распределение текущих задач",
     "generatedAt": "Обновлено"
+  },
+  "errors": {
+    "title": "Что-то пошло не так",
+    "description": "Произошла непредвиденная ошибка. Попробуйте обновить страницу.",
+    "retry": "Попробовать снова",
+    "notFoundTitle": "Страница не найдена",
+    "notFoundDescription": "Страница не найдена. Возможно, она была удалена или перемещена."
   }
 }

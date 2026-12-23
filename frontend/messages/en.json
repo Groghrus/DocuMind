@@ -21,7 +21,12 @@
     "logoutConfirm": "Are you sure you want to log out?",
     "deleteConfirm": "Delete document?",
     "deleteConfirmText": "Are you sure you want to delete this document? This action cannot be undone.",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "home": "Home",
+    "openMenu": "Open menu",
+    "clear": "Clear",
+    "dismiss": "Dismiss notification",
+    "edit": "Edit"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -34,17 +39,12 @@
   },
   "auth": {
     "loginTitle": "Login to DocuMind",
-    "registerTitle": "Register",
+    "banner": "DocuMind — AI document processing & knowledge platform",
     "loginButton": "Login",
-    "registerButton": "Register",
-    "noAccount": "No account?",
-    "hasAccount": "Already have an account?",
     "invalidCredentials": "Invalid email or password",
     "emailRequired": "Email is required",
     "passwordRequired": "Password is required",
     "invalidEmail": "Invalid email",
-    "passwordTooShort": "Password must be at least 6 characters",
-    "registerSuccess": "Account created, signing in...",
     "sessionExpired": "Session expired, please log in again"
   },
   "documents": {
@@ -179,6 +179,7 @@
     "noResultsFilter": "No results match your filters"
   },
   "dashboard": {
+    "systemDescription": "AI document processing platform. Upload documents, ask questions, manage tasks.",
     "pipelineEyebrow": "Data architecture",
     "pipelineTitle": "How DocuMind works",
     "legendDocFlow": "Document flow",
@@ -214,5 +215,12 @@
     "taskStatusTitle": "Tasks by status",
     "taskStatusSub": "Current task distribution",
     "generatedAt": "Updated"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try refreshing the page.",
+    "retry": "Try again",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "Page not found. It may have been removed or moved."
   }
 }
