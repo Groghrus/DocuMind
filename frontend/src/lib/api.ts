@@ -36,8 +36,13 @@ export function setTokens(access: string, refresh: string) {
 }
 
 export function clearTokens() {
+  const refresh = getRefreshToken();
   localStorage.removeItem('token');
   localStorage.removeItem('refresh_token');
+  if (refresh) {
+    // Best-effort revocation of the refresh token on the server
+    axios.post(`${API_URL}/api/auth/logout`, { refresh_token: refresh }).catch(() => {});
+  }
 }
 
 // ── Request interceptor: attach access token ──

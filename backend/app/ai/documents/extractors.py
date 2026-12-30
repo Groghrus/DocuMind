@@ -14,12 +14,17 @@ ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".txt", ".png", ".jpg", ".jpeg"}
 MAX_FILE_SIZE = settings.max_file_size_mb * 1024 * 1024
 
 
-def validate_file(filename: str, size: int) -> None:
+def validate_file(filename: str, size: int, content: bytes | None = None) -> None:
     ext = Path(filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise ValueError(f"Unsupported file type: {ext}")
     if size > MAX_FILE_SIZE:
         raise ValueError(f"File too large: {size} bytes (max {MAX_FILE_SIZE})")
+    if content:
+        if ext == ".pdf" and not content.startswith(b"%PDF-"):
+            raise ValueError("Invalid PDF file (missing %PDF header)")
+        if ext in (".docx", ".xlsx") and not content.startswith(b"PK\x03\x04"):
+            raise ValueError(f"Invalid {ext} file (expected ZIP container)")
 
 
 def extract_pdf(path: str) -> str:

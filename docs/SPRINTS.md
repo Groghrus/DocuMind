@@ -149,6 +149,17 @@
 
 ---
 
+## Спринт 10 — Качество и надёжность (v0.2.1) ✅
+
+- [x] CI: `.github/workflows/ci.yml` (ruff critical + pytest + jest + next build)
+- [x] 16 unit-тестов бэкенда, интеграционные тесты под `@pytest.mark.integration`
+- [x] `SECRET_KEY`: fail-fast в production, warning в dev; подсказка про Neon `-pooler`
+- [x] Rate limit на `/api/auth/login` (10 попыток / 60 с) и `POST /api/auth/logout` с ревокацией refresh (`jti`)
+- [x] Кэш метрик TTL 30 с; проверка magic bytes загружаемых файлов
+- [x] Версия 0.2.1
+
+---
+
 ## После MVP (backlog)
 
 Стратегия развития зафиксирована в [docs/ROADMAP.md](ROADMAP.md). Принятая траектория:

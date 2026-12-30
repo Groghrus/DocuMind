@@ -10,6 +10,8 @@ from app.core.database import AsyncSessionLocal
 from app.services import assistant_service
 from app.ai.agents.tools import execute_tool
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.mark.asyncio
 async def test_create_session():

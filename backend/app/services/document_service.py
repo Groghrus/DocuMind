@@ -14,7 +14,7 @@ from app.models.document import Document, DocumentStatus
 async def create_document(
     db: AsyncSession, user_id: uuid.UUID, filename: str, content: bytes, mime_type: str
 ) -> Document:
-    validate_file(filename, len(content))
+    validate_file(filename, len(content), content)
     storage_path = save_upload(content, filename)
     doc = Document(
         user_id=user_id,

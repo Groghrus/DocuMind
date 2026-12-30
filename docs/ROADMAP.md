@@ -10,18 +10,18 @@
 
 ## Часть 1. Тактические улучшения (v0.2.x)
 
-### Качество и надёжность
-- ⏳ **CI (GitHub Actions)**: ruff + pytest (backend) + jest (frontend) на PR в `master`
-- ⏳ **Тесты бэкенда**: auth (login/refresh/403 register), documents (валидация, извлечение), knowledge (чанкинг, поиск с моками LLM/Qdrant), `/api/dashboard/summary`
-- ⏳ **SECRET_KEY**: генерировать для prod, предупреждение в dev при дефолтном значении
-- ⏳ **Rate limit** на `POST /api/auth/login` (in-memory, против брутфорса)
-- ⏳ Logout с инвалидацией refresh-токена (rotation / blacklist)
+### Качество и надёжность ✅ (v0.2.1)
+- [x] **CI (GitHub Actions)**: ruff + pytest (backend) + jest/build (frontend) на push/PR
+- [x] **Тесты бэкенда**: 16 unit-тестов (security, auth API, extractors, chunker, metrics cache); живые integration-тесты вынесены под mark `integration`
+- [x] **SECRET_KEY**: fail-fast в `production` при дефолте, предупреждение в dev
+- [x] **Rate limit** на `POST /api/auth/login` (sliding window, 10 попыток / 60 с)
+- [x] Logout с инвалидацией refresh-токена (`jti` + blacklist, `POST /api/auth/logout`)
 
 ### Производительность (Vercel + Neon)
-- ⏳ Кэш метрик с TTL 30–60 с (сейчас ~8 SQL-запросов на переход в дашборд)
-- ⏳ Neon connection pooling (`-pooler`) в prod `DATABASE_URL`
+- [x] Кэш метрик с TTL 30 с (in-memory, `clear_metrics_cache()` для тестов)
+- [x] Neon connection pooling (`-pooler`): предупреждение в prod-конфиге + подсказка в `.env.example`
 - ⏳ Пагинация и серверные фильтры `GET /api/documents`
-- ⏳ Проверка загружаемых файлов по содержимому (magic bytes), а не только расширению
+- [x] Проверка загружаемых файлов по содержимому (magic bytes: `%PDF`, `PK\x03\x04`)
 
 ### Продукт
 - ⏳ Reranking результатов RAG (LLM-оценка релевантности чанков или cross-encoder)
@@ -95,7 +95,8 @@
 ## Принятая траектория releases (зафиксировано)
 
 ```
-v0.2.x  🔄 CI + тесты + безопасность + кэш (инженерная база)   ← текущая
+v0.2.x  ✅ CI + тесты + безопасность + кэш (инженерная база)   ← v0.2.1
+        ⏳ пагинация, hybrid search, reranking
 v0.3.0  ⏳ CLM: реестр договоров + жизненный цикл + напоминания
 v0.4.0  ⏳ CRM: контрагенты + автосвязь документов
 v0.5.0  ⏳ Service Desk: заявки через Telegram + SLA

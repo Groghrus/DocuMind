@@ -9,7 +9,7 @@ from app.core.config import settings
 
 logger = logging.getLogger("documind")
 
-app = FastAPI(title=settings.app_name, version="0.2.0")
+app = FastAPI(title=settings.app_name, version="0.2.1")
 
 app.add_middleware(
     CORSMiddleware,
