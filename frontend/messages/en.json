@@ -145,7 +145,10 @@
     "upload": "Upload document",
     "documents": "Knowledge documents",
     "uploadSuccess": "Document uploaded and indexed",
-    "uploadError": "Failed to upload document"
+    "uploadError": "Failed to upload document",
+    "intro": "Upload your document to the knowledge base and try it out: \"Ask AI\" answers with citations from your documents, \"Search\" finds text fragments by relevance.",
+    "knowledgeEmpty": "Knowledge base is empty. Upload your first document.",
+    "uploadedAt": "Uploaded"
   },
   "settings": {
     "title": "Settings",

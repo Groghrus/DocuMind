@@ -156,8 +156,15 @@ export interface AskResponse {
   sources: SearchHit[];
 }
 
+export interface KnowledgeDocumentItem {
+  id: string;
+  title: string;
+  source: string | null;
+  created_at: string;
+}
+
 export const knowledgeApi = {
-  list: () => api.get<{ id: string; title: string; source: string | null; created_at: string }[]>('/api/knowledge/documents'),
+  list: () => api.get<KnowledgeDocumentItem[]>('/api/knowledge/documents'),
   upload: (file: File, title?: string) => {
     const form = new FormData();
     form.append('file', file);
