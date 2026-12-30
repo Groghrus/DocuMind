@@ -151,14 +151,13 @@
 
 ## После MVP (backlog)
 
-- [ ] OCR для сканов (PaddleOCR)
-- [ ] Hybrid search (BM25 + vector)
-- [ ] Reranking (cross-encoder)
-- [ ] Multi-tenancy
-- [ ] Локальные модели (Ollama)
-- [ ] MinIO для файлов
-- [ ] Prometheus/Grafana метрики
-- [ ] Экспорт отчётов
-- [x] Абстракция Vector DB (Chroma/Qdrant) ✅
-- [x] Флаги USE_N8N / USE_DIFY ✅
-- [x] Скрипты запуска (start.bat, npm scripts) ✅
+Стратегия развития зафиксирована в [docs/ROADMAP.md](ROADMAP.md). Принятая траектория:
+
+- **v0.2.x 🔄** — инженерная база: CI (GitHub Actions), тесты бэкенда, SECRET_KEY,
+  rate limit, кэш метрик, Neon pooling, пагинация, hybrid search / reranking
+- **v0.3.0 ⏳** — CLM: реестр договоров, жизненный цикл, автонапоминания (n8n → Telegram)
+- **v0.4.0 ⏳** — CRM: контрагенты как сущности, автосвязь документов и задач
+- **v0.5.0 ⏳** — Service Desk: заявки через Telegram-бота, SLA, автоответы из RAG
+- **v0.6.0+ ⏳** — Workflow согласований, BI-виджеты, коннекторы (1С, IMAP, Drive), OCR
+
+Детализация каждого направления — в ROADMAP (разделы 2.1–2.7).
