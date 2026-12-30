@@ -28,14 +28,14 @@ interface DashboardStatProps {
 function DashboardStat({ label, value, icon: Icon, points, color }: DashboardStatProps) {
   return (
     <Card>
-      <CardContent className="p-7">
+      <CardContent className="p-6">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-muted-foreground">{label}</span>
           <span className="w-9 h-9 rounded-lg bg-mint-tint flex items-center justify-center">
             <Icon size={20} className="text-foreground" weight="regular" />
           </span>
         </div>
-        <div className="text-[40px] font-semibold tracking-[-1px] leading-none mt-5">{value}</div>
+        <div className="text-[36px] font-semibold tracking-[-1px] leading-none mt-4">{value}</div>
         <Sparkline points={points} color={color} />
       </CardContent>
     </Card>
@@ -77,18 +77,14 @@ export default function DashboardPage() {
     <>
       <main className="flex-1 flex flex-col min-w-0">
         <PageHeader title={t('nav.dashboard')} />
-        <div className="p-4 md:p-8 flex-1 overflow-y-auto">
-          <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1] mb-6">{t('nav.dashboard')}</h1>
+        <div className="p-4 md:p-8 flex-1 overflow-y-auto w-full">
+          <h1 className="text-[32px] font-medium tracking-[-0.8px] leading-[1.1] mb-2">{t('nav.dashboard')}</h1>
 
-          {/* Описание системы */}
-          <Card className="mb-8">
-            <CardContent className="p-7">
-              <h3 className="text-xl font-semibold tracking-[-0.025em] mb-3">{t('common.tagline')}</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {t('dashboard.systemDescription')}
-              </p>
-            </CardContent>
-          </Card>
+          {/* Описание системы — компактная полоса */}
+          <div className="mb-8">
+            <p className="text-xl font-semibold tracking-[-0.025em] text-foreground">{t('common.tagline')}</p>
+            <p className="text-[15px] text-muted-foreground mt-1">{t('dashboard.systemDescription')}</p>
+          </div>
 
           {error && <Alert variant="destructive" className="mb-6">{error}</Alert>}
 
@@ -96,7 +92,7 @@ export default function DashboardPage() {
             <DashboardSkeleton />
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
                 {stats.map(({ label, value, icon, points, color }) => (
                   <DashboardStat key={label} label={label} value={value} icon={icon} points={points} color={color} />
                 ))}
@@ -104,7 +100,7 @@ export default function DashboardPage() {
 
               <PipelineScheme />
 
-              <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-6 mb-6">
+              <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-5 mb-6">
                 <ActivityChart activity={activity} />
                 <StatusDonut byStatus={metrics?.documents_by_status || {}} total={metrics?.documents_total || 0} />
               </div>
@@ -112,7 +108,7 @@ export default function DashboardPage() {
               <TaskStatusBars byStatus={metrics?.tasks_by_status || {}} />
 
               {metrics && (
-                <p className="mt-6 text-xs text-muted-foreground">
+                <p className="mt-4 text-xs text-muted-foreground">
                   {t('dashboard.generatedAt')}: {new Date(metrics.generated_at).toLocaleString()}
                 </p>
               )}

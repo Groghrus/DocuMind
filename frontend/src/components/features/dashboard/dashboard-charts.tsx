@@ -43,7 +43,7 @@ export function ActivityChart({ activity }: { activity: ActivityPoint[] }) {
 
   return (
     <Card>
-      <CardContent className="p-7">
+      <CardContent className="p-6">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
           <div>
             <h3 className="text-lg font-semibold tracking-[-0.025em]">{t('activityTitle')}</h3>
@@ -114,11 +114,11 @@ export function StatusDonut({ byStatus, total }: { byStatus: Record<string, numb
 
   return (
     <Card>
-      <CardContent className="p-7">
+      <CardContent className="p-6">
         <h3 className="text-lg font-semibold tracking-[-0.025em]">{t('statusTitle')}</h3>
         <p className="text-xs text-muted-foreground mt-1 mb-5">{t('statusSub')}</p>
-        <div className="flex flex-wrap items-center gap-7">
-          <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label={t('statusTitle')}>
+        <div className="flex flex-wrap items-center gap-5">
+          <svg width="140" height="140" viewBox="0 0 150 150" role="img" aria-label={t('statusTitle')}>
             <circle cx="75" cy="75" r="58" fill="none" stroke="var(--muted)" strokeWidth="16" />
             {segments.map((s, i) => (
               <circle
@@ -162,7 +162,7 @@ export function TaskStatusBars({ byStatus }: { byStatus: Record<string, number> 
 
   return (
     <Card>
-      <CardContent className="p-7">
+      <CardContent className="p-6">
         <h3 className="text-lg font-semibold tracking-[-0.025em]">{t('taskStatusTitle')}</h3>
         <p className="text-xs text-muted-foreground mt-1 mb-6">{t('taskStatusSub')}</p>
         {rows.map((r) => (
