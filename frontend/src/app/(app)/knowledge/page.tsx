@@ -1,15 +1,17 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
+import { InfoBanner } from '@/components/ui/info-banner';
+import { EmptyState } from '@/components/ui/empty-state';
 import { useToast } from '@/components/ui/toast';
 import { LoadingState } from '@/components/ui/loading-state';
 import { SearchTabs } from '@/components/features/knowledge/search-tabs';
 import { ResultsList } from '@/components/features/knowledge/results-list';
-import { knowledgeApi, SearchHit } from '@/lib/api';
+import { knowledgeApi, KnowledgeDocumentItem, SearchHit } from '@/lib/api';
 import { UploadSimpleIcon, XIcon } from '@phosphor-icons/react/ssr';
 
 export default function KnowledgePage() {
@@ -24,7 +26,21 @@ export default function KnowledgePage() {
   const [error, setError] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [knowledgeDocs, setKnowledgeDocs] = useState<KnowledgeDocumentItem[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const fetchKnowledgeDocs = useCallback(async () => {
+    try {
+      const res = await knowledgeApi.list();
+      setKnowledgeDocs(res.data);
+    } catch {
+      // non-critical: the list is supplementary information
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchKnowledgeDocs();
+  }, [fetchKnowledgeDocs]);
 
   const handleSearch = async () => {
     if (!query.trim()) return;
@@ -65,6 +81,7 @@ export default function KnowledgePage() {
     try {
       await knowledgeApi.upload(file);
       toast(t('uploadSuccess'), 'success');
+      await fetchKnowledgeDocs();
       // Reset file input
       if (fileInputRef.current) fileInputRef.current.value = '';
     } catch {
@@ -100,6 +117,8 @@ export default function KnowledgePage() {
               </Button>
             </div>
           </div>
+
+          <InfoBanner storageKey="knowledge-intro">{t('intro')}</InfoBanner>
 
           <SearchTabs mode={mode} onChange={setMode} />
 
@@ -139,6 +158,35 @@ export default function KnowledgePage() {
           ) : (
             <ResultsList results={results} answer={answer} query={query} loading={loading} hasSearched={hasSearched} />
           )}
+
+          {/* Загруженные в базу знаний документы */}
+          <div className="mt-10">
+            <h3 className="text-xl font-semibold tracking-[-0.025em] mb-4">{t('documents')}</h3>
+            {knowledgeDocs.length === 0 ? (
+              <div className="rounded-card bg-card p-6 text-sm text-muted-foreground">
+                {t('knowledgeEmpty')}
+              </div>
+            ) : (
+              <div className="rounded-card bg-card overflow-hidden">
+                {knowledgeDocs.map((doc) => (
+                  <div
+                    key={doc.id}
+                    className="flex items-center justify-between gap-4 px-6 py-4 border-b border-border/60 last:border-0"
+                  >
+                    <div className="min-w-0">
+                      <span className="text-sm font-medium truncate block">{doc.title}</span>
+                      {doc.source && (
+                        <span className="text-xs text-muted-foreground truncate block">{doc.source}</span>
+                      )}
+                    </div>
+                    <span className="text-xs text-muted-foreground shrink-0" title={new Date(doc.created_at).toLocaleString()}>
+                      {t('uploadedAt')}: {new Date(doc.created_at).toLocaleDateString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </main>
     </>

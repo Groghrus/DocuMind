@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from app.core.database import AsyncSessionLocal
 from app.services.knowledge_service import index_document, search_knowledge, ask_question
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.mark.asyncio
 async def test_chunk_and_index():

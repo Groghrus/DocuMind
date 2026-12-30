@@ -9,11 +9,12 @@ from app.core.config import settings
 
 logger = logging.getLogger("documind")
 
-app = FastAPI(title=settings.app_name, version="0.2.0")
+app = FastAPI(title=settings.app_name, version="0.2.1")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    allow_origin_regex=r"^https://[a-z0-9-]+-groghrus-projects\.vercel\.app$",
     allow_credentials=True,
     allow_headers=["*"],
     allow_methods=["*"],
@@ -29,7 +30,11 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
     logger.exception("Unhandled exception on %s %s", request.method, request.url.path)
     response = JSONResponse(status_code=500, content={"detail": "Internal Server Error"})
     origin = request.headers.get("origin")
-    if origin and origin in settings.cors_origins_list:
+    allowed_origin = bool(origin and origin in settings.cors_origins_list)
+    if origin and not allowed_origin:
+        import re
+        allowed_origin = bool(re.match(r"^https://[a-z0-9-]+-groghrus-projects\.vercel\.app$", origin))
+    if allowed_origin and origin:
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Access-Control-Allow-Credentials"] = "true"
         response.headers["Vary"] = "Origin"

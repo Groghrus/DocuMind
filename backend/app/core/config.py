@@ -1,7 +1,11 @@
+import logging
 import os
 from pathlib import Path
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+logger = logging.getLogger("documind.config")
 
 
 _env_file = "../.env" if Path("../.env").exists() else ".env"
@@ -45,6 +49,19 @@ class Settings(BaseSettings):
     max_file_size_mb: int = 20
 
     model_config = SettingsConfigDict(env_file=_env_file, extra="ignore")
+
+    @model_validator(mode="after")
+    def validate_production_settings(self):
+        if self.secret_key == "change-me":
+            if self.app_env == "production":
+                raise ValueError("SECRET_KEY must be set to a strong random value in production")
+            logger.warning("Default SECRET_KEY is used — set a strong SECRET_KEY before deploying")
+        if self.app_env == "production" and "-pooler" not in self.database_url:
+            logger.warning(
+                "Production DATABASE_URL does not use the Neon pooler (-pooler); "
+                "serverless functions may exhaust database connections"
+            )
+        return self
 
     @property
     def cors_origins_list(self) -> list[str]:

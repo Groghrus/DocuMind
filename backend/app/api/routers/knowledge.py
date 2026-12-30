@@ -33,7 +33,7 @@ async def upload_knowledge_document(
 
     content = await file.read()
     try:
-        validate_file(file.filename or "unnamed", len(content))
+        validate_file(file.filename or "unnamed", len(content), content)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     path = save_upload(content, file.filename or "unnamed")

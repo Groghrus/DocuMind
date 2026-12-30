@@ -1,4 +1,5 @@
 from datetime import datetime, time, timedelta, timezone
+from time import monotonic
 
 from pydantic import BaseModel
 from sqlalchemy import func, literal_column, select
@@ -55,7 +56,22 @@ async def _weekly_counts(db: AsyncSession, model) -> dict[str, int]:
     return out
 
 
+METRICS_CACHE_TTL = 30
+_metrics_cache: tuple[float, MetricsData] | None = None
+
+
+def clear_metrics_cache() -> None:
+    """Invalidate the in-memory metrics cache (used in tests)."""
+    global _metrics_cache
+    _metrics_cache = None
+
+
 async def get_metrics_data(db: AsyncSession) -> MetricsData:
+    global _metrics_cache
+    now = monotonic()
+    if _metrics_cache and now - _metrics_cache[0] < METRICS_CACHE_TTL:
+        return _metrics_cache[1]
+
     users_total = (await db.execute(select(func.count(User.id)))).scalar() or 0
     users_by_role_rows = (await db.execute(
         select(User.role, func.count(User.id)).group_by(User.role)
@@ -102,7 +118,7 @@ async def get_metrics_data(db: AsyncSession) -> MetricsData:
         for week in (current_monday - timedelta(weeks=i) for i in range(7, -1, -1))
     ]
 
-    return MetricsData(
+    result = MetricsData(
         users_total=users_total,
         users_by_role=users_by_role,
         documents_total=documents_total,
@@ -117,3 +133,5 @@ async def get_metrics_data(db: AsyncSession) -> MetricsData:
         generated_at=datetime.now(timezone.utc),
         activity=activity,
     )
+    _metrics_cache = (now, result)
+    return result
